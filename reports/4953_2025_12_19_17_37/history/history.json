@@ -1,0 +1,1 @@
+{"93dce4136dabb8ef65a0cd5b1d4065cb":{"statistic":{"failed":1,"broken":0,"skipped":0,"passed":0,"unknown":0,"total":1},"items":[{"uid":"76ddae9f5d2c9436","status":"failed","statusDetails":"Failed: 检测到fatal=true，负载循环测试失败","time":{"start":1766136968643,"stop":1766137044922,"duration":76279}}]}}

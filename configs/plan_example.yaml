@@ -1,0 +1,80 @@
+# 测试计划示例
+# 可通过 --plan 参数指定
+
+name: "RGV 完整功能测试计划"
+robot_id: "0045"
+
+# 坐标点配置
+coordinates:
+  # 移动测试点
+  mother_move_target:
+    x: 1000.0
+    y: 500.0
+    z: 0.0
+  
+  son_move_target:
+    x: 800.0
+    y: 300.0
+    z: 0.0
+  
+  # 标定点
+  calibration_points:
+    face_1:
+      x: 100.0
+      y: 100.0
+      name: "1号面标定点"
+    face_2:
+      x: 200.0
+      y: 100.0
+      name: "2号面标定点"
+    face_3:
+      x: 300.0
+      y: 100.0
+      name: "3号面标定点"
+    face_4:
+      x: 400.0
+      y: 100.0
+      name: "4号面标定点"
+
+# OTA 配置
+ota:
+  hall_sensor:
+    file: "ota_files/hall_sensor_v1.1.0.bin"
+    version: "1.1.0"
+  
+  obstacle_sensor:
+    file: "ota_files/obstacle_sensor_v1.5.1.bin"
+    version: "1.5.1"
+  
+  tof_sensor:
+    file: "ota_files/tof_sensor_v2.0.2.bin"
+    version: "2.0.2"
+
+# 负载循环配置
+load_cycle:
+  count: 10
+  load: "1.5T"
+
+# 期望版本
+expected_versions:
+  main: "1.2.3"
+  map: "3.0.0"
+  tof: "2.0.1"
+  obstacle: "1.5.0"
+  hall: "1.1.0"
+
+# 测试选项
+options:
+  # 是否跳过危险测试（如急停）
+  skip_dangerous: false
+  
+  # 失败后是否继续
+  continue_on_failure: true
+  
+  # 失败立即通知
+  notify_on_failure: true
+
+
+
+
+

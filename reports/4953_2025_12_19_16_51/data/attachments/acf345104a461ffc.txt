@@ -1,0 +1,72 @@
+2025-12-19 16:48:54 | INFO     | autotest.clients.main_client:__init__:79 - MainClient initialized: base_url=http://192.168.9.124:9999, robot_id=4953
+2025-12-19 16:48:54 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:48:54 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 16:48:54 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:48:54 | INFO     | tests.test_production_auto:test_imu:965 - 已发送复位指令
+2025-12-19 16:48:54 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2s
+2025-12-19 16:48:56 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_TAG_BACKWARD (287), payload={'cmdtype': 287, 'x': 0.0, 'y': 0.0}
+2025-12-19 16:48:56 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:48:56 | INFO     | tests.test_production_auto:test_imu:971 - 已发送半自动反向寻签指令
+2025-12-19 16:48:56 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待寻签开始
+2025-12-19 16:48:58 | INFO     | tests.test_production_auto:test_imu:973 - 开始每隔1s刷新state，等待寻签完成（driving: false）...
+2025-12-19 16:48:58 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:49:01 | INFO     | tests.test_production_auto:test_imu:975 - 寻签已完成，driving为false
+2025-12-19 16:49:01 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 10s: 等待10s
+2025-12-19 16:49:11 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 16:49:12 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:49:12 | INFO     | tests.test_production_auto:test_imu:981 - 已发送复位指令
+2025-12-19 16:49:12 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2s
+2025-12-19 16:49:14 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道行走至(5,2,1)
+2025-12-19 16:49:14 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 5.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:49:14 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:49:14 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道行走至(5,2,1)开始
+2025-12-19 16:49:16 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道行走至(5,2,1)完成（driving: false）...
+2025-12-19 16:49:16 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:49:18 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道行走至(5,2,1)已完成，driving为false
+2025-12-19 16:49:18 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至子道
+2025-12-19 16:49:18 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 16:49:18 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:49:18 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至子道开始
+2025-12-19 16:49:20 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至子道完成（driving: false）...
+2025-12-19 16:49:20 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:49:23 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至子道已完成，driving为false
+2025-12-19 16:49:23 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道移动至(5,10,1)
+2025-12-19 16:49:23 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 5.0, 'y': 10.0, 'z': 1.0}
+2025-12-19 16:49:23 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:49:23 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道移动至(5,10,1)开始
+2025-12-19 16:49:25 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道移动至(5,10,1)完成（driving: false）...
+2025-12-19 16:49:25 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:49:33 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道移动至(5,10,1)已完成，driving为false
+2025-12-19 16:49:33 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至母道
+2025-12-19 16:49:33 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 16:49:33 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:49:33 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至母道开始
+2025-12-19 16:49:35 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至母道完成（driving: false）...
+2025-12-19 16:49:35 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:49:38 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至母道已完成，driving为false
+2025-12-19 16:49:38 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道行走至(6,10,1)
+2025-12-19 16:49:38 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 6.0, 'y': 10.0, 'z': 1.0}
+2025-12-19 16:49:39 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:49:39 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道行走至(6,10,1)开始
+2025-12-19 16:49:41 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道行走至(6,10,1)完成（driving: false）...
+2025-12-19 16:49:41 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:49:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道行走至(6,10,1)已完成，driving为false
+2025-12-19 16:49:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至子道
+2025-12-19 16:49:47 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 16:49:47 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:49:47 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至子道开始
+2025-12-19 16:49:49 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至子道完成（driving: false）...
+2025-12-19 16:49:49 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:49:51 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至子道已完成，driving为false
+2025-12-19 16:49:51 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 20s: 等待20s
+2025-12-19 16:50:11 | INFO     | tests.test_production_auto:test_imu:1016 - 换向至子道后状态:
+
+error_code: []
+fatal: False
+            
+2025-12-19 16:50:11 | ERROR    | tests.test_production_auto:test_imu:1041 - IMU测试失败，以下条件不满足：
+  - error_code 为空，不包含90591
+  - fatal (False) != True，不满足条件
+2025-12-19 16:50:12 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:50:12 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection
+2025-12-19 16:50:12 | ERROR    | autotest.core.notifier:send_markdown:112 - DingTalk API error: {'errcode': 310000, 'errmsg': '错误描述:关键词不匹配;解决方案:请联系群管理员查看此机器人的关键词，并在发送的信息中包含此关键词;'}

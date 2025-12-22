@@ -1,0 +1,241 @@
+2025-12-19 16:54:49 | INFO     | autotest.clients.main_client:__init__:79 - MainClient initialized: base_url=http://192.168.9.124:9999, robot_id=4953
+2025-12-19 16:54:49 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:54:49 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: MODE_SEMI_AUTO (51), payload={'cmdtype': 51}
+2025-12-19 16:54:49 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:54:49 | INFO     | tests.test_production_auto:test_obstacle_sensor_calibration:1279 - 已切换到半自动模式
+2025-12-19 16:54:49 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待模式切换完成
+2025-12-19 16:54:51 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道移动至(5,10,1)
+2025-12-19 16:54:51 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 5.0, 'y': 10.0, 'z': 1.0}
+2025-12-19 16:54:51 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:54:51 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道移动至(5,10,1)开始
+2025-12-19 16:54:53 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道移动至(5,10,1)完成（driving: false）...
+2025-12-19 16:54:53 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:00 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道移动至(5,10,1)已完成，driving为false
+2025-12-19 16:55:00 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换至子道
+2025-12-19 16:55:00 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 16:55:01 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:01 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换至子道开始
+2025-12-19 16:55:03 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换至子道完成（driving: false）...
+2025-12-19 16:55:03 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:03 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换至子道已完成，driving为false
+2025-12-19 16:55:03 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道移动至(5,6,1)
+2025-12-19 16:55:03 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 5.0, 'y': 6.0, 'z': 1.0}
+2025-12-19 16:55:03 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:03 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道移动至(5,6,1)开始
+2025-12-19 16:55:05 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道移动至(5,6,1)完成（driving: false）...
+2025-12-19 16:55:05 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:11 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道移动至(5,6,1)已完成，driving为false
+2025-12-19 16:55:11 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换至母道
+2025-12-19 16:55:11 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 16:55:11 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:11 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换至母道开始
+2025-12-19 16:55:13 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换至母道完成（driving: false）...
+2025-12-19 16:55:13 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:14 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换至母道已完成，driving为false
+2025-12-19 16:55:14 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道移动至(6,6,1)
+2025-12-19 16:55:14 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 6.0, 'y': 6.0, 'z': 1.0}
+2025-12-19 16:55:14 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:14 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道移动至(6,6,1)开始
+2025-12-19 16:55:16 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道移动至(6,6,1)完成（driving: false）...
+2025-12-19 16:55:16 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:22 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道移动至(6,6,1)已完成，driving为false
+2025-12-19 16:55:22 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换至子道
+2025-12-19 16:55:22 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 16:55:22 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:22 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换至子道开始
+2025-12-19 16:55:24 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换至子道完成（driving: false）...
+2025-12-19 16:55:24 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:25 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换至子道已完成，driving为false
+2025-12-19 16:55:25 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道移动至(6,5,1)
+2025-12-19 16:55:25 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 6.0, 'y': 5.0, 'z': 1.0}
+2025-12-19 16:55:25 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:25 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道移动至(6,5,1)开始
+2025-12-19 16:55:27 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道移动至(6,5,1)完成（driving: false）...
+2025-12-19 16:55:27 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:31 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道移动至(6,5,1)已完成，driving为false
+2025-12-19 16:55:31 | INFO     | tests.test_production_auto:perform_calibration:1112 - 进行1号面避障标定
+2025-12-19 16:55:31 | INFO     | tests.test_production_auto:perform_calibration:1173 - ✓ scout1_strength (20734) >= 8000，满足要求
+2025-12-19 16:55:31 | INFO     | tests.test_production_auto:perform_calibration:1173 - ✓ son1_strength (21111) >= 8000，满足要求
+2025-12-19 16:55:31 | INFO     | tests.test_production_auto:perform_calibration:1188 - 1号面避障标定数据:
+scout1: 2.01200008392334m (2012.00mm)
+son1: 1.99399995803833m (1994.00mm)
+
+强度数据:
+scout1_strength: 20734
+son1_strength: 21111
+
+2025-12-19 16:55:31 | INFO     | tests.test_production_auto:perform_calibration:1198 - SSH 连接到: 192.168.9.124
+2025-12-19 16:55:31 | INFO     | autotest.clients.ssh_client:connect:36 - Connecting to 192.168.9.124 with password
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:connect:58 - SSH connected to 192.168.9.124:22
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmpbbscy61l.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmpbbscy61l.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:read_xml_tag:265 - Read XML tag compensate_scount1 = 0
+2025-12-19 16:55:32 | INFO     | tests.test_production_auto:perform_calibration:1243 - 计算 compensate_scount1: 期望值=2000.0mm - 实际值=2012.00mm + 当前补偿=0mm = 新补偿=-12mm
+2025-12-19 16:55:32 | INFO     | tests.test_production_auto:perform_calibration:1253 - 更新 compensate_scount1 = -12
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmpd3x50pdu.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmpd3x50pdu.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:update_xml_tag:318 - Updated XML tag compensate_scount1 = -12
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:upload_file:124 - Uploading C:\Users\Larry\AppData\Local\Temp\tmpd3x50pdu.xml -> /home/linaro/config/config.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:upload_file:133 - Upload completed: /home/linaro/config/config.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:update_xml_tag:341 - Successfully updated /home/linaro/config/config.xml: compensate_scount1 = -12
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmpcw06ddq5.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmpcw06ddq5.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:read_xml_tag:265 - Read XML tag compensate_son1 = 0
+2025-12-19 16:55:32 | INFO     | tests.test_production_auto:perform_calibration:1243 - 计算 compensate_son1: 期望值=2000.0mm - 实际值=1994.00mm + 当前补偿=0mm = 新补偿=6mm
+2025-12-19 16:55:32 | INFO     | tests.test_production_auto:perform_calibration:1253 - 更新 compensate_son1 = 6
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmpp9wcc5aq.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmpp9wcc5aq.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:update_xml_tag:318 - Updated XML tag compensate_son1 = 6
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:upload_file:124 - Uploading C:\Users\Larry\AppData\Local\Temp\tmpp9wcc5aq.xml -> /home/linaro/config/config.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:upload_file:133 - Upload completed: /home/linaro/config/config.xml
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:update_xml_tag:341 - Successfully updated /home/linaro/config/config.xml: compensate_son1 = 6
+2025-12-19 16:55:32 | INFO     | tests.test_production_auto:perform_calibration:1261 - ✅ 1号面 XML 配置文件更新成功
+2025-12-19 16:55:32 | INFO     | autotest.clients.ssh_client:disconnect:73 - SSH disconnected
+2025-12-19 16:55:32 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道移动至(6,3,1)
+2025-12-19 16:55:32 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 6.0, 'y': 3.0, 'z': 1.0}
+2025-12-19 16:55:32 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:32 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道移动至(6,3,1)开始
+2025-12-19 16:55:34 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道移动至(6,3,1)完成（driving: false）...
+2025-12-19 16:55:34 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:40 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道移动至(6,3,1)已完成，driving为false
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1112 - 进行3号面避障标定
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1173 - ✓ scout2_strength (20678) >= 8000，满足要求
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1173 - ✓ son2_strength (19699) >= 8000，满足要求
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1188 - 3号面避障标定数据:
+scout2: 2.0179998874664307m (2018.00mm)
+son2: 2.01200008392334m (2012.00mm)
+
+强度数据:
+scout2_strength: 20678
+son2_strength: 19699
+
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1198 - SSH 连接到: 192.168.9.124
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:connect:36 - Connecting to 192.168.9.124 with password
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:connect:58 - SSH connected to 192.168.9.124:22
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmpi165ei0t.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmpi165ei0t.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:read_xml_tag:265 - Read XML tag compensate_scount2 = 0
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1243 - 计算 compensate_scount2: 期望值=2000.0mm - 实际值=2018.00mm + 当前补偿=0mm = 新补偿=-18mm
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1253 - 更新 compensate_scount2 = -18
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmp5etdpolu.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmp5etdpolu.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:update_xml_tag:318 - Updated XML tag compensate_scount2 = -18
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:upload_file:124 - Uploading C:\Users\Larry\AppData\Local\Temp\tmp5etdpolu.xml -> /home/linaro/config/config.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:upload_file:133 - Upload completed: /home/linaro/config/config.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:update_xml_tag:341 - Successfully updated /home/linaro/config/config.xml: compensate_scount2 = -18
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmptjq6odtx.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmptjq6odtx.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:read_xml_tag:265 - Read XML tag compensate_son2 = 0
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1243 - 计算 compensate_son2: 期望值=2000.0mm - 实际值=2012.00mm + 当前补偿=0mm = 新补偿=-12mm
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1253 - 更新 compensate_son2 = -12
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmpwwghs5rl.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmpwwghs5rl.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:update_xml_tag:318 - Updated XML tag compensate_son2 = -12
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:upload_file:124 - Uploading C:\Users\Larry\AppData\Local\Temp\tmpwwghs5rl.xml -> /home/linaro/config/config.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:upload_file:133 - Upload completed: /home/linaro/config/config.xml
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:update_xml_tag:341 - Successfully updated /home/linaro/config/config.xml: compensate_son2 = -12
+2025-12-19 16:55:40 | INFO     | tests.test_production_auto:perform_calibration:1261 - ✅ 3号面 XML 配置文件更新成功
+2025-12-19 16:55:40 | INFO     | autotest.clients.ssh_client:disconnect:73 - SSH disconnected
+2025-12-19 16:55:40 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道行驶至(6,2,1)
+2025-12-19 16:55:40 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 6.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:55:40 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:40 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道行驶至(6,2,1)开始
+2025-12-19 16:55:42 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道行驶至(6,2,1)完成（driving: false）...
+2025-12-19 16:55:42 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道行驶至(6,2,1)已完成，driving为false
+2025-12-19 16:55:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换至母道
+2025-12-19 16:55:47 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 16:55:47 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:47 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换至母道开始
+2025-12-19 16:55:49 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换至母道完成（driving: false）...
+2025-12-19 16:55:49 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:50 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换至母道已完成，driving为false
+2025-12-19 16:55:50 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道移动至(4,2,1)
+2025-12-19 16:55:50 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 4.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:55:50 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:50 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道移动至(4,2,1)开始
+2025-12-19 16:55:52 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道移动至(4,2,1)完成（driving: false）...
+2025-12-19 16:55:52 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:55:56 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道移动至(4,2,1)已完成，driving为false
+2025-12-19 16:55:56 | INFO     | tests.test_production_auto:perform_calibration:1112 - 进行2号面避障标定
+2025-12-19 16:55:56 | INFO     | tests.test_production_auto:perform_calibration:1173 - ✓ mom1_strength (15044) >= 8000，满足要求
+2025-12-19 16:55:56 | INFO     | tests.test_production_auto:perform_calibration:1188 - 2号面避障标定数据:
+mom2: 1.9850000143051147m (1985.00mm)
+
+强度数据:
+mom1_strength: 15044
+
+2025-12-19 16:55:56 | INFO     | tests.test_production_auto:perform_calibration:1198 - SSH 连接到: 192.168.9.124
+2025-12-19 16:55:56 | INFO     | autotest.clients.ssh_client:connect:36 - Connecting to 192.168.9.124 with password
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:connect:58 - SSH connected to 192.168.9.124:22
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmpfc_m0vn9.xml
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmpfc_m0vn9.xml
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:read_xml_tag:265 - Read XML tag compensate_mom2 = 0
+2025-12-19 16:55:57 | INFO     | tests.test_production_auto:perform_calibration:1243 - 计算 compensate_mom2: 期望值=2000.0mm - 实际值=1985.00mm + 当前补偿=0mm = 新补偿=15mm
+2025-12-19 16:55:57 | INFO     | tests.test_production_auto:perform_calibration:1253 - 更新 compensate_mom2 = 15
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmp1k5dtjzy.xml
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmp1k5dtjzy.xml
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:update_xml_tag:318 - Updated XML tag compensate_mom2 = 15
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:upload_file:124 - Uploading C:\Users\Larry\AppData\Local\Temp\tmp1k5dtjzy.xml -> /home/linaro/config/config.xml
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:upload_file:133 - Upload completed: /home/linaro/config/config.xml
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:update_xml_tag:341 - Successfully updated /home/linaro/config/config.xml: compensate_mom2 = 15
+2025-12-19 16:55:57 | INFO     | tests.test_production_auto:perform_calibration:1261 - ✅ 2号面 XML 配置文件更新成功
+2025-12-19 16:55:57 | INFO     | autotest.clients.ssh_client:disconnect:73 - SSH disconnected
+2025-12-19 16:55:57 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道移动至(3,2,1)
+2025-12-19 16:55:57 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 3.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:55:57 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:55:57 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道移动至(3,2,1)开始
+2025-12-19 16:55:59 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道移动至(3,2,1)完成（driving: false）...
+2025-12-19 16:55:59 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:56:02 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道移动至(3,2,1)已完成，driving为false
+2025-12-19 16:56:02 | INFO     | tests.test_production_auto:perform_calibration:1112 - 进行4号面避障标定
+2025-12-19 16:56:02 | INFO     | tests.test_production_auto:perform_calibration:1173 - ✓ mom2_strength (21086) >= 8000，满足要求
+2025-12-19 16:56:02 | INFO     | tests.test_production_auto:perform_calibration:1188 - 4号面避障标定数据:
+mom1: 1.968999981880188m (1969.00mm)
+
+强度数据:
+mom2_strength: 21086
+
+2025-12-19 16:56:02 | INFO     | tests.test_production_auto:perform_calibration:1198 - SSH 连接到: 192.168.9.124
+2025-12-19 16:56:02 | INFO     | autotest.clients.ssh_client:connect:36 - Connecting to 192.168.9.124 with password
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:connect:58 - SSH connected to 192.168.9.124:22
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmpta8nuys8.xml
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmpta8nuys8.xml
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:read_xml_tag:265 - Read XML tag compensate_mom1 = 0
+2025-12-19 16:56:03 | INFO     | tests.test_production_auto:perform_calibration:1243 - 计算 compensate_mom1: 期望值=2000.0mm - 实际值=1969.00mm + 当前补偿=0mm = 新补偿=31mm
+2025-12-19 16:56:03 | INFO     | tests.test_production_auto:perform_calibration:1253 - 更新 compensate_mom1 = 31
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:download_file:149 - Downloading /home/linaro/config/config.xml -> C:\Users\Larry\AppData\Local\Temp\tmp4v_9swuk.xml
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:download_file:158 - Download completed: C:\Users\Larry\AppData\Local\Temp\tmp4v_9swuk.xml
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:update_xml_tag:318 - Updated XML tag compensate_mom1 = 31
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:upload_file:124 - Uploading C:\Users\Larry\AppData\Local\Temp\tmp4v_9swuk.xml -> /home/linaro/config/config.xml
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:upload_file:133 - Upload completed: /home/linaro/config/config.xml
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:update_xml_tag:341 - Successfully updated /home/linaro/config/config.xml: compensate_mom1 = 31
+2025-12-19 16:56:03 | INFO     | tests.test_production_auto:perform_calibration:1261 - ✅ 4号面 XML 配置文件更新成功
+2025-12-19 16:56:03 | INFO     | autotest.clients.ssh_client:disconnect:73 - SSH disconnected
+2025-12-19 16:56:03 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道移动至(1,2,1)
+2025-12-19 16:56:03 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 1.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:56:03 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:56:03 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道移动至(1,2,1)开始
+2025-12-19 16:56:05 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道移动至(1,2,1)完成（driving: false）...
+2025-12-19 16:56:05 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:56:09 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道移动至(1,2,1)已完成，driving为false
+2025-12-19 16:56:09 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换至子道
+2025-12-19 16:56:09 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 16:56:09 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:56:09 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换至子道开始
+2025-12-19 16:56:11 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换至子道完成（driving: false）...
+2025-12-19 16:56:11 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:56:13 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换至子道已完成，driving为false
+2025-12-19 16:56:13 | INFO     | tests.test_production_auto:test_obstacle_sensor_calibration:1341 - Track检测数据:
+
+track1: 0.3149999976158142m, 强度: 17967
+track2: 0.1979999989271164m, 强度: 9924
+            
+2025-12-19 16:56:13 | INFO     | tests.test_production_auto:test_obstacle_sensor_calibration:1353 - ✓ track1 (0.3149999976158142) 在0.2-0.5之间，满足条件
+2025-12-19 16:56:13 | INFO     | tests.test_production_auto:test_obstacle_sensor_calibration:1360 - ✓ track1_strength (17967) >= 8000，满足要求
+2025-12-19 16:56:13 | INFO     | tests.test_production_auto:test_obstacle_sensor_calibration:1375 - ✓ track2_strength (9924) >= 8000，满足要求
+2025-12-19 16:56:13 | ERROR    | tests.test_production_auto:test_obstacle_sensor_calibration:1379 - Track检测失败：
+  - track2 (0.1979999989271164) 不在0.2-0.5之间
+2025-12-19 16:56:13 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:56:15 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection
+2025-12-19 16:56:15 | ERROR    | autotest.core.notifier:send_markdown:112 - DingTalk API error: {'errcode': 310000, 'errmsg': '错误描述:关键词不匹配;解决方案:请联系群管理员查看此机器人的关键词，并在发送的信息中包含此关键词;'}

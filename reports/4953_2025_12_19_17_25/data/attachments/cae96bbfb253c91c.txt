@@ -1,0 +1,239 @@
+2025-12-19 17:20:48 | INFO     | autotest.clients.main_client:__init__:79 - MainClient initialized: base_url=http://192.168.9.124:9999, robot_id=4953
+2025-12-19 17:20:48 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 17:20:48 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: MODE_SEMI_AUTO (51), payload={'cmdtype': 51}
+2025-12-19 17:20:48 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:20:48 | INFO     | tests.test_production_auto:test_walking_obstacle:1525 - 已切换到半自动模式
+2025-12-19 17:20:48 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待模式切换完成
+2025-12-19 17:20:50 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换至母道
+2025-12-19 17:20:50 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 17:20:50 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:20:50 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换至母道开始
+2025-12-19 17:20:52 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换至母道完成（driving: false）...
+2025-12-19 17:20:52 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:20:52 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换至母道已完成，driving为false
+2025-12-19 17:20:52 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道移动至(6,2,1)
+2025-12-19 17:20:52 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 6.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 17:20:52 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:20:52 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道移动至(6,2,1)开始
+2025-12-19 17:20:54 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道移动至(6,2,1)完成（driving: false）...
+2025-12-19 17:20:54 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:21:00 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道移动至(6,2,1)已完成，driving为false
+2025-12-19 17:21:00 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换子道
+2025-12-19 17:21:00 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 17:21:00 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:21:00 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换子道开始
+2025-12-19 17:21:02 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换子道完成（driving: false）...
+2025-12-19 17:21:02 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:21:02 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换子道已完成，driving为false
+2025-12-19 17:21:02 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道行走至(6,4,1)
+2025-12-19 17:21:02 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 6.0, 'y': 4.0, 'z': 1.0}
+2025-12-19 17:21:02 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:21:02 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道行走至(6,4,1)开始
+2025-12-19 17:21:04 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道行走至(6,4,1)完成（driving: false）...
+2025-12-19 17:21:04 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:21:08 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道行走至(6,4,1)已完成，driving为false
+2025-12-19 17:21:08 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道行走至(6,1,1)
+2025-12-19 17:21:08 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 6.0, 'y': 1.0, 'z': 1.0}
+2025-12-19 17:21:09 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:21:09 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道行走至(6,1,1)开始
+2025-12-19 17:21:11 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道行走至(6,1,1)完成（driving: false）...
+2025-12-19 17:21:11 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:21:13 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道行走至(6,1,1)已完成，driving为false
+2025-12-19 17:21:13 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 5s: 等待5s后刷新state
+2025-12-19 17:21:18 | INFO     | tests.test_production_auto:check_obstacle_result:1488 - 5号面避障测试结果:
+
+fatal: True
+error_code: [90513]
+expected_error_code: 90513
+            
+2025-12-19 17:21:18 | INFO     | tests.test_production_auto:check_obstacle_result:1500 - ✓ fatal (True) == True，满足条件
+2025-12-19 17:21:18 | INFO     | tests.test_production_auto:check_obstacle_result:1508 - ✓ error_code ([90513]) 包含 90513，满足条件
+2025-12-19 17:21:18 | INFO     | tests.test_production_auto:check_obstacle_result:1517 - ✓ 5号面避障测试成功：fatal为true且error_code包含90513
+2025-12-19 17:21:18 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 17:21:18 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:21:18 | INFO     | tests.test_production_auto:test_walking_obstacle:1540 - 已发送复位指令
+2025-12-19 17:21:18 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 5s: 等待复位完成
+2025-12-19 17:21:23 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_TAG_FORWARD (286), payload={'cmdtype': 286, 'x': 0.0, 'y': 0.0}
+2025-12-19 17:21:23 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:21:23 | INFO     | tests.test_production_auto:test_walking_obstacle:1546 - 已发送半自动正向寻签指令
+2025-12-19 17:21:23 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待寻签开始
+2025-12-19 17:21:25 | INFO     | tests.test_production_auto:test_walking_obstacle:1548 - 开始每隔1s刷新state，等待寻签完成（driving: false）...
+2025-12-19 17:21:25 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:22:02 | INFO     | tests.test_production_auto:test_walking_obstacle:1550 - 寻签已完成，driving为false
+2025-12-19 17:22:02 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 10s: 等待10s
+2025-12-19 17:22:12 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 17:22:12 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:22:12 | INFO     | tests.test_production_auto:test_walking_obstacle:1556 - 已发送复位指令
+2025-12-19 17:22:12 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2s
+2025-12-19 17:22:14 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道行走至(6,7,1)
+2025-12-19 17:22:14 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 6.0, 'y': 7.0, 'z': 1.0}
+2025-12-19 17:22:14 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:22:14 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道行走至(6,7,1)开始
+2025-12-19 17:22:16 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道行走至(6,7,1)完成（driving: false）...
+2025-12-19 17:22:16 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:22:22 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道行走至(6,7,1)已完成，driving为false
+2025-12-19 17:22:22 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 5s: 等待5s后刷新state
+2025-12-19 17:22:27 | INFO     | tests.test_production_auto:check_obstacle_result:1488 - 1号面避障测试结果:
+
+fatal: True
+error_code: [90512]
+expected_error_code: 90512
+            
+2025-12-19 17:22:27 | INFO     | tests.test_production_auto:check_obstacle_result:1500 - ✓ fatal (True) == True，满足条件
+2025-12-19 17:22:27 | INFO     | tests.test_production_auto:check_obstacle_result:1508 - ✓ error_code ([90512]) 包含 90512，满足条件
+2025-12-19 17:22:27 | INFO     | tests.test_production_auto:check_obstacle_result:1517 - ✓ 1号面避障测试成功：fatal为true且error_code包含90512
+2025-12-19 17:22:27 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 17:22:27 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:22:27 | INFO     | tests.test_production_auto:test_walking_obstacle:1571 - 已发送复位指令
+2025-12-19 17:22:27 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 5s: 等待复位完成
+2025-12-19 17:22:32 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_TAG_BACKWARD (287), payload={'cmdtype': 287, 'x': 0.0, 'y': 0.0}
+2025-12-19 17:22:32 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:22:32 | INFO     | tests.test_production_auto:test_walking_obstacle:1577 - 已发送半自动反向寻签指令
+2025-12-19 17:22:32 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待寻签开始
+2025-12-19 17:22:34 | INFO     | tests.test_production_auto:test_walking_obstacle:1579 - 开始每隔1s刷新state，等待寻签完成（driving: false）...
+2025-12-19 17:22:34 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:23:31 | INFO     | tests.test_production_auto:test_walking_obstacle:1581 - 寻签已完成，driving为false
+2025-12-19 17:23:31 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 10s: 等待10s
+2025-12-19 17:23:41 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 17:23:41 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:23:41 | INFO     | tests.test_production_auto:test_walking_obstacle:1587 - 已发送复位指令
+2025-12-19 17:23:41 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2s
+2025-12-19 17:23:43 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2s
+2025-12-19 17:23:45 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道行走至(6,6,1)
+2025-12-19 17:23:45 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 6.0, 'y': 6.0, 'z': 1.0}
+2025-12-19 17:23:45 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:23:45 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道行走至(6,6,1)开始
+2025-12-19 17:23:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道行走至(6,6,1)完成（driving: false）...
+2025-12-19 17:23:47 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:23:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道行走至(6,6,1)已完成，driving为false
+2025-12-19 17:23:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换母道
+2025-12-19 17:23:47 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 17:23:47 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:23:47 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换母道开始
+2025-12-19 17:23:49 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换母道完成（driving: false）...
+2025-12-19 17:23:49 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:23:50 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换母道已完成，driving为false
+2025-12-19 17:23:50 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道行走(2,6,1)
+2025-12-19 17:23:50 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 2.0, 'y': 6.0, 'z': 1.0}
+2025-12-19 17:23:50 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:23:50 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道行走(2,6,1)开始
+2025-12-19 17:23:52 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道行走(2,6,1)完成（driving: false）...
+2025-12-19 17:23:52 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:23:52 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道行走(2,6,1)已完成，driving为false
+2025-12-19 17:23:52 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 5s: 等待5s后刷新state
+2025-12-19 17:23:57 | INFO     | tests.test_production_auto:check_obstacle_result:1488 - 4号面避障测试结果:
+
+fatal: True
+error_code: [90515]
+expected_error_code: 90515
+            
+2025-12-19 17:23:57 | INFO     | tests.test_production_auto:check_obstacle_result:1500 - ✓ fatal (True) == True，满足条件
+2025-12-19 17:23:57 | INFO     | tests.test_production_auto:check_obstacle_result:1508 - ✓ error_code ([90515]) 包含 90515，满足条件
+2025-12-19 17:23:57 | INFO     | tests.test_production_auto:check_obstacle_result:1517 - ✓ 4号面避障测试成功：fatal为true且error_code包含90515
+2025-12-19 17:23:57 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 17:23:58 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:23:58 | INFO     | tests.test_production_auto:test_walking_obstacle:1600 - 已发送复位指令
+2025-12-19 17:23:58 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 5s: 等待复位完成
+2025-12-19 17:24:03 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_TAG_FORWARD (286), payload={'cmdtype': 286, 'x': 0.0, 'y': 0.0}
+2025-12-19 17:24:03 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:03 | INFO     | tests.test_production_auto:test_walking_obstacle:1606 - 已发送半自动正向寻签指令
+2025-12-19 17:24:03 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待寻签开始
+2025-12-19 17:24:05 | INFO     | tests.test_production_auto:test_walking_obstacle:1608 - 开始每隔1s刷新state，等待寻签完成（driving: false）...
+2025-12-19 17:24:05 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:05 | INFO     | tests.test_production_auto:test_walking_obstacle:1610 - 寻签已完成，driving为false
+2025-12-19 17:24:05 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 10s: 等待10s
+2025-12-19 17:24:15 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 17:24:15 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:15 | INFO     | tests.test_production_auto:test_walking_obstacle:1616 - 已发送复位指令
+2025-12-19 17:24:15 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2s
+2025-12-19 17:24:17 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道行走(5,6,1)
+2025-12-19 17:24:17 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 5.0, 'y': 6.0, 'z': 1.0}
+2025-12-19 17:24:17 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:17 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道行走(5,6,1)开始
+2025-12-19 17:24:19 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道行走(5,6,1)完成（driving: false）...
+2025-12-19 17:24:19 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:25 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道行走(5,6,1)已完成，driving为false
+2025-12-19 17:24:25 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换子道
+2025-12-19 17:24:25 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 17:24:25 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:25 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换子道开始
+2025-12-19 17:24:27 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换子道完成（driving: false）...
+2025-12-19 17:24:27 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:28 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换子道已完成，driving为false
+2025-12-19 17:24:28 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道行走至(5,2,1)
+2025-12-19 17:24:28 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 5.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 17:24:28 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:28 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道行走至(5,2,1)开始
+2025-12-19 17:24:30 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道行走至(5,2,1)完成（driving: false）...
+2025-12-19 17:24:30 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:35 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道行走至(5,2,1)已完成，driving为false
+2025-12-19 17:24:35 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换母道
+2025-12-19 17:24:35 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 17:24:35 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:35 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换母道开始
+2025-12-19 17:24:37 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换母道完成（driving: false）...
+2025-12-19 17:24:37 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:38 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换母道已完成，driving为false
+2025-12-19 17:24:38 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道行走(1,2,1)
+2025-12-19 17:24:38 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 1.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 17:24:39 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:39 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道行走(1,2,1)开始
+2025-12-19 17:24:41 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道行走(1,2,1)完成（driving: false）...
+2025-12-19 17:24:41 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:44 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道行走(1,2,1)已完成，driving为false
+2025-12-19 17:24:44 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换子道
+2025-12-19 17:24:44 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 17:24:44 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:44 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换子道开始
+2025-12-19 17:24:46 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换子道完成（driving: false）...
+2025-12-19 17:24:46 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换子道已完成，driving为false
+2025-12-19 17:24:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道行走至(1,6,1)
+2025-12-19 17:24:47 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 1.0, 'y': 6.0, 'z': 1.0}
+2025-12-19 17:24:47 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:47 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道行走至(1,6,1)开始
+2025-12-19 17:24:49 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道行走至(1,6,1)完成（driving: false）...
+2025-12-19 17:24:49 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:54 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道行走至(1,6,1)已完成，driving为false
+2025-12-19 17:24:54 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换母道
+2025-12-19 17:24:54 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 17:24:54 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:54 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换母道开始
+2025-12-19 17:24:56 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换母道完成（driving: false）...
+2025-12-19 17:24:56 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:57 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换母道已完成，driving为false
+2025-12-19 17:24:57 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道行走(5,6,1)
+2025-12-19 17:24:57 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 5.0, 'y': 6.0, 'z': 1.0}
+2025-12-19 17:24:57 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:24:57 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道行走(5,6,1)开始
+2025-12-19 17:24:59 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道行走(5,6,1)完成（driving: false）...
+2025-12-19 17:24:59 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:24:59 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道行走(5,6,1)已完成，driving为false
+2025-12-19 17:24:59 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 5s: 等待5s后刷新state
+2025-12-19 17:25:04 | INFO     | tests.test_production_auto:check_obstacle_result:1488 - 2号面避障测试结果:
+
+fatal: True
+error_code: [90514]
+expected_error_code: 90514
+            
+2025-12-19 17:25:04 | INFO     | tests.test_production_auto:check_obstacle_result:1500 - ✓ fatal (True) == True，满足条件
+2025-12-19 17:25:04 | INFO     | tests.test_production_auto:check_obstacle_result:1508 - ✓ error_code ([90514]) 包含 90514，满足条件
+2025-12-19 17:25:04 | INFO     | tests.test_production_auto:check_obstacle_result:1517 - ✓ 2号面避障测试成功：fatal为true且error_code包含90514
+2025-12-19 17:25:04 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 17:25:04 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:25:04 | INFO     | tests.test_production_auto:test_walking_obstacle:1641 - 已发送复位指令
+2025-12-19 17:25:04 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 5s: 等待复位完成
+2025-12-19 17:25:10 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_TAG_BACKWARD (287), payload={'cmdtype': 287, 'x': 0.0, 'y': 0.0}
+2025-12-19 17:25:11 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:25:11 | INFO     | tests.test_production_auto:test_walking_obstacle:1647 - 已发送半自动反向寻签指令
+2025-12-19 17:25:11 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待寻签开始
+2025-12-19 17:25:13 | INFO     | tests.test_production_auto:test_walking_obstacle:1649 - 开始每隔1s刷新state，等待寻签完成（driving: false）...
+2025-12-19 17:25:13 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 17:25:13 | INFO     | tests.test_production_auto:test_walking_obstacle:1651 - 寻签已完成，driving为false
+2025-12-19 17:25:13 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 10s: 等待10s
+2025-12-19 17:25:23 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-12-19 17:25:24 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 17:25:24 | INFO     | tests.test_production_auto:test_walking_obstacle:1657 - 已发送复位指令
+2025-12-19 17:25:24 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2s
+2025-12-19 17:25:26 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 17:25:26 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection

@@ -1,0 +1,1 @@
+{"uuid": "d199b4b1-b971-439d-8aa2-a6915b0ec5fd", "children": ["c86d1471-c849-44bf-bce2-34e51b090b0e"], "befores": [{"name": "influx_writer", "status": "passed", "start": 1766137303561, "stop": 1766137303569}], "afters": [{"name": "influx_writer::0", "status": "passed", "start": 1766137478069, "stop": 1766137478069}], "start": 1766137303561, "stop": 1766137478069}

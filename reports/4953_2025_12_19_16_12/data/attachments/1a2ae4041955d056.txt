@@ -1,0 +1,1 @@
+✓ 马蹄光电测试通过：换向至母道后lift_horseshoe_en为true，换向至子道后lift_horseshoe_en为false

@@ -1,0 +1,32 @@
+2025-12-19 16:11:57 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动切换母道
+2025-12-19 16:11:57 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 16:11:57 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:11:57 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动切换母道开始
+2025-12-19 16:11:59 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动切换母道完成（driving: false）...
+2025-12-19 16:11:59 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:12:01 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动切换母道已完成，driving为false
+2025-12-19 16:12:01 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道行走(1,6,1)
+2025-12-19 16:12:01 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 1.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:12:01 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:12:01 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道行走(1,6,1)开始
+2025-12-19 16:12:03 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道行走(1,6,1)完成（driving: false）...
+2025-12-19 16:12:03 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:12:08 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道行走(1,6,1)已完成，driving为false
+2025-12-19 16:12:08 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 6.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:12:08 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:12:08 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2s
+2025-12-19 16:12:10 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: ESTOP (295), payload={'cmdtype': 295}
+2025-12-19 16:12:10 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:12:10 | INFO     | tests.test_production_auto:test_robox_emergency_stop:898 - 已发送急停指令
+2025-12-19 16:12:10 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待急停生效
+2025-12-19 16:12:12 | INFO     | tests.test_production_auto:test_robox_emergency_stop:913 - 急停后状态:
+
+driving: False
+estop: True
+            
+2025-12-19 16:12:12 | INFO     | tests.test_production_auto:test_robox_emergency_stop:925 - ✓ driving (False) == False，满足条件
+2025-12-19 16:12:12 | INFO     | tests.test_production_auto:test_robox_emergency_stop:933 - ✓ estop (True) == True，满足条件
+2025-12-19 16:12:12 | INFO     | tests.test_production_auto:test_robox_emergency_stop:942 - ✓ ROBOX急停测试通过：所有验证条件均满足
+2025-12-19 16:12:13 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:12:13 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection
+2025-12-19 16:12:13 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection

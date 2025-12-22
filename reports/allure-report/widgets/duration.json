@@ -1,0 +1,1 @@
+[{"uid":"e327819af0923d0","name":"急停功能测试","time":{"start":1761806514096,"stop":1761806519559,"duration":5463},"status":"passed","severity":"normal"},{"uid":"45219d06584bd329","name":"复位功能测试","time":{"start":1761806519618,"stop":1761806524892,"duration":5274},"status":"passed","severity":"normal"}]

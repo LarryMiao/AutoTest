@@ -1,0 +1,124 @@
+# 生产自动化测试计划
+# 定义完整的生产测试流程，包括OTA升级、版本检查、动作测试、传感器测试等
+
+name: "生产自动化测试计划"
+
+# 测试用例列表（按顺序执行）
+tests:
+  # 1. OTA升级测试
+  - test: "production_ota_upgrade"
+    config:
+      # TODO: 待配置OTA文件路径和版本信息
+      # ota_files:
+      #   hall_sensor: "ota_files/hall_sensor_v1.1.0.bin"
+      #   obstacle_sensor: "ota_files/obstacle_sensor_v1.5.1.bin"
+      #   tof_sensor: "ota_files/tof_sensor_v2.0.2.bin"
+      pass
+
+  # 2. 各软件版本检查
+  - test: "production_software_versions"
+    config:
+      # TODO: 待配置期望版本信息
+      # expected_versions:
+      #   main: "1.2.3"
+      #   slave: "1.0.0"
+      #   hall: "1.1.0"
+      #   obstacle: "1.5.0"
+      #   tray: "2.0.1"
+      pass
+
+  # 3. 子道行走动作测试
+  - test: "production_son_track_movement"
+    config:
+      # TODO: 待配置测试参数
+      # target_x: 1000.0
+      # target_y: 500.0
+      pass
+
+  # 4. 换向动作测试
+  - test: "production_direction_switch"
+    config:
+      # TODO: 待配置测试参数
+      # switch_directions: ["son_to_mother", "mother_to_son"]
+      pass
+
+  # 5. 马蹄光电测试
+  - test: "production_horsetoe_photoelectric"
+    config:
+      # TODO: 待配置测试参数
+      pass
+
+  # 6. 母道行走动作测试
+  - test: "production_mother_track_movement"
+    config:
+      # TODO: 待配置测试参数
+      # target_x: 2000.0
+      # target_y: 1000.0
+      pass
+
+  # 7. 顶升下降动作测试
+  - test: "production_lift_up_down"
+    config:
+      # TODO: 待配置测试参数
+      # lift_height: 100.0
+      pass
+
+  # 8. ROBOX急停功能测试
+  - test: "production_robox_emergency_stop"
+    config:
+      # TODO: 待配置测试参数
+      pass
+
+  # 9. IMU测试
+  - test: "production_imu"
+    config:
+      # TODO: 待配置测试参数
+      pass
+
+  # 11. 自动充电功能测试
+  - test: "production_auto_charging"
+    config:
+      # TODO: 待配置测试参数
+      # target_battery_level: 80
+      pass
+
+  # 12. 避障传感器标定
+  - test: "production_obstacle_sensor_calibration"
+    config:
+      # TODO: 待配置标定点坐标
+      # calibration_points:
+      #   face_1: {x: 100.0, y: 100.0}
+      #   face_2: {x: 200.0, y: 100.0}
+      #   face_3: {x: 300.0, y: 100.0}
+      #   face_4: {x: 400.0, y: 100.0}
+      pass
+
+  # 13. 行走避障测试
+  - test: "production_walking_obstacle"
+    config:
+      # TODO: 待配置测试参数
+      # obstacle_position: {x: 1500.0, y: 750.0}
+      pass
+
+  # 14. 探货避障测试
+  - test: "production_probe_obstacle"
+    config:
+      # TODO: 待配置测试参数
+      pass
+
+  # 15. 负载循环测试
+  - test: "production_load_cycle"
+    config:
+      # TODO: 待配置测试参数
+      # load_weight: "1.5T"
+      # cycle_count: 10
+      pass
+
+# 测试选项
+options:
+  # 失败后是否继续执行后续测试
+  continue_on_failure: false
+  
+  # 是否在失败时发送通知
+  notify_on_failure: true
+

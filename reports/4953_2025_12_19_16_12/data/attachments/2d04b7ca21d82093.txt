@@ -1,0 +1,9 @@
+
+position: -0.0006224783719517291
+expected_position: 0.0
+tolerance: 0.001
+load: False
+expected_load: False
+driving: False
+motor_lift.position: -0.0006224783719517291
+            

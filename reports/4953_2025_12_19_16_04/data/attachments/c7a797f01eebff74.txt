@@ -1,0 +1,39 @@
+2025-12-19 16:03:52 | INFO     | autotest.clients.main_client:__init__:79 - MainClient initialized: base_url=http://192.168.9.124:9999, robot_id=4953
+2025-12-19 16:03:52 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:59 - 已加载版本配置文件: C:\Users\Larry\Desktop\RGV自动化测试\code\configs\version_config.yaml
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:80 - 配置文件版本:
+
+配置文件版本：
+- main_version: V4.2.1-beta
+- tray_version: -V2.0.03
+- hall_version: -V2.4.20
+- led_version: -V2.0.02
+- obs_version: -V2.1.01
+- obs1_version: 
+- obs2_version: 
+            
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:105 - State中的版本:
+
+State中的版本：
+- main_version: V4.2.1-beta
+- tray_version: -V2.0.04
+- hall_version: -V2.3.07
+- led_version: -V2.0.02
+- obs_version: -V2.1.01
+- obs1_version: 
+- obs2_version: 
+            
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:119 - ✓ main_version 一致: V4.2.1-beta
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:149 - ✓ led_version 一致: -V2.0.02
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:159 - ✓ 避障主控版本(obs_version) 一致: -V2.1.01
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:173 - ✓ obs1_version 一致: 配置为空, 实际=
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:189 - ✓ obs2_version 一致: 配置为空, 实际=
+2025-12-19 16:03:52 | INFO     | tests.test_production_auto:test_software_versions:200 - ✓ 避障传感器版本检查通过: obs1_version和obs2_version都正确
+2025-12-19 16:03:52 | ERROR    | tests.test_production_auto:test_software_versions:210 - 版本检查失败，以下版本不一致：
+  - tray_version 不一致: 配置=-V2.0.03, 实际=-V2.0.04
+  - hall_version 不一致: 配置=-V2.4.20, 实际=-V2.3.07
+2025-12-19 16:03:53 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:04:56 | ERROR    | autotest.core.influx:write_assert:166 - Failed to write assert to InfluxDB: HTTPConnectionPool(host='10.12.13.118', port=8086): Max retries exceeded with url: /write?db=rgv (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000021F5DFCF940>: Failed to establish a new connection: [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。'))
+2025-12-19 16:04:56 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection
+2025-12-19 16:04:56 | ERROR    | autotest.core.notifier:send_markdown:112 - DingTalk API error: {'errcode': 310000, 'errmsg': '错误描述:关键词不匹配;解决方案:请联系群管理员查看此机器人的关键词，并在发送的信息中包含此关键词;'}
+2025-12-19 16:04:56 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection

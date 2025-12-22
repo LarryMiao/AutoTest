@@ -1,0 +1,6 @@
+
+s_hall_value: 0.0013602807885035872
+storage_x: 1
+storage_y: 2
+driving: False
+            

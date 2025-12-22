@@ -1,0 +1,28 @@
+2025-12-19 16:18:04 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至母道
+2025-12-19 16:18:04 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 16:18:04 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:18:04 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至母道开始
+2025-12-19 16:18:06 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至母道完成（driving: false）...
+2025-12-19 16:18:06 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:18:09 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至母道已完成，driving为false
+2025-12-19 16:18:09 | INFO     | tests.test_production_auto:test_mother_track_movement:551 - 换向至母道已完成，driving为false
+2025-12-19 16:18:09 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动母道行走至(2,2,1)
+2025-12-19 16:18:09 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_MOTHER_MOVE (275), payload={'cmdtype': 275, 'x': 2.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:18:09 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:18:09 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动母道行走至(2,2,1)开始
+2025-12-19 16:18:12 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动母道行走至(2,2,1)完成（driving: false）...
+2025-12-19 16:18:12 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:18:15 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动母道行走至(2,2,1)已完成，driving为false
+2025-12-19 16:18:15 | INFO     | tests.test_production_auto:test_mother_track_movement:571 - 当前状态:
+
+m_hall_value: -0.00023919044178910553
+storage_x: 2
+storage_y: 2
+driving: False
+            
+2025-12-19 16:18:15 | INFO     | tests.test_production_auto:test_mother_track_movement:585 - ✓ m_hall_value的绝对值 (0.00023919044178910553) < 0.002，满足条件
+2025-12-19 16:18:15 | INFO     | tests.test_production_auto:test_mother_track_movement:593 - ✓ storage_x (2) == 2，满足条件
+2025-12-19 16:18:15 | INFO     | tests.test_production_auto:test_mother_track_movement:601 - ✓ storage_y (2) == 2，满足条件
+2025-12-19 16:18:15 | INFO     | tests.test_production_auto:test_mother_track_movement:610 - ✓ 所有验证条件均满足，测试通过
+2025-12-19 16:18:15 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:18:15 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection

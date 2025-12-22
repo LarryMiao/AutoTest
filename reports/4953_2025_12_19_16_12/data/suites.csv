@@ -1,0 +1,98 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"ROBOX急停功能测试
+        
+        测试步骤：
+        1. 换向至母道
+        2. 等待2s后，刷新状态，确保换向完成
+        3. 发送母道半自动行走指令（1，2，1）
+        4. 等待2s后，发送急停指令
+        5. 2s后刷新state检验以下几项：
+           - driving应该为false
+           - estop应该为true
+           - 两项都符合则为通过
+        ","15387","ROBOX急停功能测试","tests","2025-12-19","passed","2025-12-19","TestProductionAuto","test_production_auto","",""
+"各软件版本检查
+        
+        测试步骤：
+        1. 加载version_config.yaml配置文件
+        2. 获取state中的实际版本信息
+        3. 比较配置文件和state中的版本是否一致
+        4. 验证以下版本：
+           - main_version（主控版本）
+           - tray_version（托盘传感器版本）
+           - hall_version（霍尔传感器版本）
+           - led_version（灯板版本）
+           - obs_version（避障主控版本）
+           - obs1_version和obs2_version（避障传感器版本，必须两个都对）
+        ","261","各软件版本检查","tests","2025-12-19","failed","2025-12-19","TestProductionAuto","test_production_auto","",""
+"母道行走动作测试
+        
+        测试步骤：
+        1. 切换到半自动模式，等待2s
+        2. 发送换向至母道命令，等待2s
+        3. 发送半自动母道行走指令（2，2，1），等待2s
+        4. 开始每隔1s刷新state，直到 driving: false
+        5. 验证三个条件：
+           - m_hall_value的绝对值 < 0.002
+           - storage_x == 2
+           - storage_y == 2
+        ","12098","母道行走动作测试","tests","2025-12-19","passed","2025-12-19","TestProductionAuto","test_production_auto","",""
+"换向动作测试
+        
+        测试步骤：
+        1. 母道换向动作测试：
+           - 发送换向至母道命令
+           - 等待2s
+           - 每隔1s刷新state，直到 driving: false
+           - 验证 position 数值，若与 -0.035 误差在 0.001 内则通过
+           - 等待2s
+        
+        2. 子道换向动作测试：
+           - 发送换向至子道命令
+           - 等待2s
+           - 每隔1s刷新state，直到 driving: false
+           - 验证 position 数值，若与 0 误差在 0.001 内则通过
+        ","11312","换向动作测试","tests","2025-12-19","passed","2025-12-19","TestProductionAuto","test_production_auto","",""
+"顶升下降动作测试
+        
+        测试步骤分为三个子项：
+        1. 子道顶升动作测试：
+           - 发送换向至子道命令，等待2s
+           - 每隔1s刷新state，直到 driving: false
+           - 发送半自动顶升命令，等待2s
+           - 每隔1s刷新state，直到 driving: false
+           - 验证：position 与 0.035 误差在 0.001 内，且 load 为 true
+           - 等待2s
+        
+        2. 顶升换向母道动作测试：
+           - 发送换向至母道命令，等待2s
+           - 每隔1s刷新state，直到 driving: false
+           - 验证：position 与 -0.035 误差在 0.001 内，且 load 为 true
+           - 等待2s
+        
+        3. 子道下降动作测试：
+           - 发送换向至子道命令，等待2s
+           - 每隔1s刷新state，直到 driving: false
+           - 发送半自动下降命令，等待2s
+           - 每隔1s刷新state，直到 driving: false
+           - 验证：position 与 0 误差在 0.001 内，且 load 为 false
+        ","34457","顶升下降动作测试","tests","2025-12-19","passed","2025-12-19","TestProductionAuto","test_production_auto","",""
+"子道行走动作测试
+        
+        测试步骤：
+        1. 切换到半自动模式，等待2s
+        2. 发送换向至子道命令，等待2s
+        3. 发送半自动子道行走指令（1，2，1），等待2s
+        4. 开始每隔1s刷新state，直到 driving: false
+        5. 验证三个条件：
+           - s_hall_value的绝对值 < 0.002
+           - storage_x == 1
+           - storage_y == 2
+        ","10974","子道行走动作测试","tests","2025-12-19","passed","2025-12-19","TestProductionAuto","test_production_auto","",""
+"马蹄光电测试
+        
+        测试步骤：
+        1. 换向至母道，等待完成后，检查lift_horseshoe_en应该为true
+        2. 换向至子道，等待完成后，检查lift_horseshoe_en应该为false
+        3. 两个操作结果都对则测试通过
+        ","16266","马蹄光电测试","tests","2025-12-19","passed","2025-12-19","TestProductionAuto","test_production_auto","",""

@@ -1,0 +1,105 @@
+{
+  "name": "负载循环测试",
+  "status": "failed",
+  "statusDetails": {
+    "message": "Failed: 检测到fatal=true，负载循环测试失败",
+    "trace": "tests\\test_production_auto.py:1931: in test_load_cycle\n    execute_one_cycle(cycle_num)\ntests\\test_production_auto.py:1916: in execute_one_cycle\n    check_fatal()\ntests\\test_production_auto.py:1864: in check_fatal\n    pytest.fail(error_msg)\nE   Failed: 检测到fatal=true，负载循环测试失败"
+  },
+  "description": "负载循环测试\n        \n        测试步骤：\n        1. 切换到半自动模式\n        2. 执行200个循环，每个循环包含：\n           - 半自动顶升\n           - 半自动子道行走至(1,2,1)\n           - 半自动切换母道\n           - 半自动母道行走（3，2，1）\n           - 半自动切换子道\n           - 半自动切换母道\n           - 半自动母道行走（1，2，1）\n           - 半自动切换子道\n           - 半自动子道行走至(1,7,1)\n           - 半自动下降\n        3. 每个动作指令发出后2s开始检测state，driving为false时，再发下一条指令\n        4. 期间每1s检测state，如果fatal=true，用例失败\n        5. 如果200个循环执行完，没有fatal则说明执行成功\n        ",
+  "steps": [
+    {
+      "name": "执行200个负载循环",
+      "status": "failed",
+      "statusDetails": {
+        "message": "Failed: 检测到fatal=true，负载循环测试失败\n",
+        "trace": "  File \"C:\\Users\\Larry\\Desktop\\RGV自动化测试\\code\\tests\\test_production_auto.py\", line 1931, in test_load_cycle\n    execute_one_cycle(cycle_num)\n  File \"C:\\Users\\Larry\\Desktop\\RGV自动化测试\\code\\tests\\test_production_auto.py\", line 1916, in execute_one_cycle\n    check_fatal()\n  File \"C:\\Users\\Larry\\Desktop\\RGV自动化测试\\code\\tests\\test_production_auto.py\", line 1864, in check_fatal\n    pytest.fail(error_msg)\n  File \"C:\\Users\\Larry\\AppData\\Local\\Programs\\Python\\Python39\\lib\\site-packages\\_pytest\\outcomes.py\", line 198, in fail\n    raise Failed(msg=reason, pytrace=pytrace)\n"
+      },
+      "steps": [
+        {
+          "name": "执行第 1/200 个循环",
+          "status": "passed",
+          "start": 1766137303571,
+          "stop": 1766137401269
+        },
+        {
+          "name": "执行第 2/200 个循环",
+          "status": "failed",
+          "statusDetails": {
+            "message": "Failed: 检测到fatal=true，负载循环测试失败\n",
+            "trace": "  File \"C:\\Users\\Larry\\Desktop\\RGV自动化测试\\code\\tests\\test_production_auto.py\", line 1931, in test_load_cycle\n    execute_one_cycle(cycle_num)\n  File \"C:\\Users\\Larry\\Desktop\\RGV自动化测试\\code\\tests\\test_production_auto.py\", line 1916, in execute_one_cycle\n    check_fatal()\n  File \"C:\\Users\\Larry\\Desktop\\RGV自动化测试\\code\\tests\\test_production_auto.py\", line 1864, in check_fatal\n    pytest.fail(error_msg)\n  File \"C:\\Users\\Larry\\AppData\\Local\\Programs\\Python\\Python39\\lib\\site-packages\\_pytest\\outcomes.py\", line 198, in fail\n    raise Failed(msg=reason, pytrace=pytrace)\n"
+          },
+          "attachments": [
+            {
+              "name": "Fatal状态",
+              "source": "fc887bd1-a191-49d9-8850-c0e89b4e788e-attachment.txt",
+              "type": "text/plain"
+            }
+          ],
+          "start": 1766137401269,
+          "stop": 1766137477306
+        }
+      ],
+      "start": 1766137303570,
+      "stop": 1766137477307
+    }
+  ],
+  "attachments": [
+    {
+      "name": "stderr",
+      "source": "6f264f20-9f1f-4068-9741-44f1a88220f4-attachment.txt",
+      "type": "text/plain"
+    }
+  ],
+  "start": 1766137303570,
+  "stop": 1766137477308,
+  "uuid": "c86d1471-c849-44bf-bce2-34e51b090b0e",
+  "historyId": "93dce4136dabb8ef65a0cd5b1d4065cb",
+  "testCaseId": "93dce4136dabb8ef65a0cd5b1d4065cb",
+  "fullName": "tests.test_production_auto.TestProductionAuto#test_load_cycle",
+  "labels": [
+    {
+      "name": "story",
+      "value": "负载测试"
+    },
+    {
+      "name": "feature",
+      "value": "生产自动化测试"
+    },
+    {
+      "name": "tag",
+      "value": "production"
+    },
+    {
+      "name": "parentSuite",
+      "value": "tests"
+    },
+    {
+      "name": "suite",
+      "value": "test_production_auto"
+    },
+    {
+      "name": "subSuite",
+      "value": "TestProductionAuto"
+    },
+    {
+      "name": "host",
+      "value": "DESKTOP-4P2S29O"
+    },
+    {
+      "name": "thread",
+      "value": "1844-MainThread"
+    },
+    {
+      "name": "framework",
+      "value": "pytest"
+    },
+    {
+      "name": "language",
+      "value": "cpython3"
+    },
+    {
+      "name": "package",
+      "value": "tests.test_production_auto"
+    }
+  ]
+}

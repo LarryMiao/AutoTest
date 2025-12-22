@@ -1,0 +1,6 @@
+2025-10-29 20:01:03 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-10-29 20:01:04 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-10-29 20:01:04 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-10-29 20:01:04 | INFO     | autotest.core.influx:close:270 - Closed InfluxDB connection
+2025-10-29 20:01:04 | ERROR    | autotest.core.notifier:send_markdown:114 - Failed to send DingTalk markdown: HTTPSConnectionPool(host='oapi.dingtalk.com', port=443): Max retries exceeded with url: /robot/send?access_token=XXX (Caused by ProxyError('Unable to connect to proxy', FileNotFoundError(2, 'No such file or directory')))
+2025-10-29 20:01:04 | INFO     | autotest.core.influx:close:270 - Closed InfluxDB connection

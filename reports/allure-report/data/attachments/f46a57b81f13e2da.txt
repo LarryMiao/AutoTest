@@ -1,0 +1,2 @@
+2025-10-29 19:55:37 | INFO     | autotest.clients.main_client:__init__:79 - MainClient initialized: base_url=http://10.12.13.54:9999, robot_id=0054
+2025-10-29 19:55:37 | INFO     | autotest.core.influx:_connect:49 - Connected to InfluxDB v2.x at http://10.12.13.118:8086

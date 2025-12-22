@@ -1,0 +1,15 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"各软件版本检查
+        
+        测试步骤：
+        1. 加载version_config.yaml配置文件
+        2. 获取state中的实际版本信息
+        3. 比较配置文件和state中的版本是否一致
+        4. 验证以下版本：
+           - main_version（主控版本）
+           - tray_version（托盘传感器版本）
+           - hall_version（霍尔传感器版本）
+           - led_version（灯板版本）
+           - obs_version（避障主控版本）
+           - obs1_version和obs2_version（避障传感器版本，必须两个都对）
+        ","39","各软件版本检查","tests","2025-12-19","failed","2025-12-19","TestProductionAuto","test_production_auto","",""

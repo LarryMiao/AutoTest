@@ -1,0 +1,10 @@
+
+配置文件版本：
+- main_version: V4.2.1-beta
+- tray_version: -V2.0.03
+- hall_version: -V2.4.20
+- led_version: -V2.0.02
+- obs_version: -V2.1.01
+- obs1_version: 
+- obs2_version: 
+            

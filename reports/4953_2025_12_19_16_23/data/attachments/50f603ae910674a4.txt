@@ -1,0 +1,10 @@
+
+State中的版本：
+- main_version: V4.2.1-beta
+- tray_version: -V2.0.04
+- hall_version: -V2.3.07
+- led_version: -V2.0.02
+- obs_version: -V2.1.01
+- obs1_version: 
+- obs2_version: 
+            

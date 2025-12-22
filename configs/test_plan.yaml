@@ -1,0 +1,46 @@
+# 自动化测试计划
+# 定义自动化测试的测试用例列表和执行顺序
+
+name: "自动化测试计划"
+
+# 测试用例列表（按顺序执行）
+tests:
+#  - "calibration_face_1"
+#  - "calibration_face_2"
+#  - "calibration_face_3"
+#  - "calibration_face_4"
+#  - "tag_forward_search"
+#  - "tag_backward_search"
+  - test: "wcs_move"
+    config:
+      binno: "0608R"  # 目标点位编号
+      storage_x: 6    # 期望的storage_x坐标
+      storage_y: 8    # 期望的storage_y坐标
+      area_id: 1      # 区域ID（1表示1F）
+  - test: "wcs_pick"
+    config:
+      binno: "0806S"
+      storage_x: 8
+      storage_y: 6
+      area_id: 1
+  - test: "wcs_move"
+    config:
+      binno: "0704S"  # 目标点位编号
+      storage_x: 7   # 期望的storage_x坐标
+      storage_y: 4    # 期望的storage_y坐标
+      area_id: 1      # 区域ID（1表示1F）
+  - test: "wcs_unpick"
+    config:
+      binno: "0806S"
+      storage_x: 8
+      storage_y: 6
+      area_id: 1
+
+# 测试选项
+options:
+  # 失败后是否继续执行后续测试
+  continue_on_failure: false
+  
+  # 是否在失败时发送通知
+  notify_on_failure: true
+

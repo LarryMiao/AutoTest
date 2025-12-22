@@ -1,0 +1,24 @@
+# 版本配置文件
+# 用于版本检验测试用例中的版本对比
+
+# 主控版本
+main_version: "V4.2.1-beta"
+
+# 托盘传感器版本（tray_version）
+tray_version: "-V2.0.03"
+
+# 霍尔传感器版本（hall_version）
+hall_version: "-V2.4.20"
+
+# 灯板版本（led_version）
+led_version: "-V2.0.02"
+
+# 避障主控版本（obs_version）
+obs_version: "-V2.1.01"
+
+# 避障传感器版本（obs1_version）
+obs1_version: ""
+obs2_version: ""
+
+
+

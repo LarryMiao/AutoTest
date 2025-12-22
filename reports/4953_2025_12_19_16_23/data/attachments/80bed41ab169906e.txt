@@ -1,0 +1,3 @@
+IMU测试失败，以下条件不满足：
+  - error_code 为空，不包含90591
+  - fatal (False) != True，不满足条件

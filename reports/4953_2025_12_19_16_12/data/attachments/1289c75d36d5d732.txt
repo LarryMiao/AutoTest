@@ -1,0 +1,85 @@
+2025-12-19 16:11:23 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至子道
+2025-12-19 16:11:23 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 16:11:23 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:11:23 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至子道开始
+2025-12-19 16:11:25 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至子道完成（driving: false）...
+2025-12-19 16:11:25 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:11:27 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至子道已完成，driving为false
+2025-12-19 16:11:27 | INFO     | tests.test_production_auto:test_lift_up_down:650 - 换向至子道已完成，driving为false
+2025-12-19 16:11:27 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动顶升
+2025-12-19 16:11:27 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_LIFT_UP (288), payload={'cmdtype': 288}
+2025-12-19 16:11:27 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:11:27 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动顶升开始
+2025-12-19 16:11:29 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动顶升完成（driving: false）...
+2025-12-19 16:11:29 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:11:31 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动顶升已完成，driving为false
+2025-12-19 16:11:31 | INFO     | tests.test_production_auto:test_lift_up_down:680 - 子道顶升后状态:
+
+position: 0.03499444201588631
+expected_position: 0.035
+tolerance: 0.001
+load: True
+expected_load: True
+driving: False
+motor_lift.position: 0.03499444201588631
+            
+2025-12-19 16:11:31 | INFO     | tests.test_production_auto:test_lift_up_down:692 - ✓ position (0.03499444201588631) 与期望值 (0.035) 的误差 (5.557984113696568e-06) <= 0.001
+2025-12-19 16:11:31 | INFO     | tests.test_production_auto:test_lift_up_down:702 - ✓ load (True) == True，满足条件
+2025-12-19 16:11:31 | INFO     | tests.test_production_auto:test_lift_up_down:711 - ✓ 子道顶升测试通过：所有验证条件均满足
+2025-12-19 16:11:31 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2秒后进行顶升换向母道测试
+2025-12-19 16:11:33 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至母道
+2025-12-19 16:11:33 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 16:11:36 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:11:36 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至母道开始
+2025-12-19 16:11:38 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至母道完成（driving: false）...
+2025-12-19 16:11:38 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:11:41 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至母道已完成，driving为false
+2025-12-19 16:11:41 | INFO     | tests.test_production_auto:test_lift_up_down:722 - 开始每隔1s刷新state，等待driving为false...
+2025-12-19 16:11:41 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:11:41 | INFO     | tests.test_production_auto:test_lift_up_down:724 - 换向至母道已完成，driving为false
+2025-12-19 16:11:41 | INFO     | tests.test_production_auto:test_lift_up_down:751 - 顶升换向母道后状态:
+
+position: -0.03500000014901161
+expected_position: -0.035
+tolerance: 0.001
+load: True
+expected_load: True
+driving: False
+motor_lift.position: -0.03500000014901161
+            
+2025-12-19 16:11:41 | INFO     | tests.test_production_auto:test_lift_up_down:763 - ✓ position (-0.03500000014901161) 与期望值 (-0.035) 的误差 (1.490116086078075e-10) <= 0.001
+2025-12-19 16:11:41 | INFO     | tests.test_production_auto:test_lift_up_down:773 - ✓ load (True) == True，满足条件
+2025-12-19 16:11:41 | INFO     | tests.test_production_auto:test_lift_up_down:782 - ✓ 顶升换向母道测试通过：所有验证条件均满足
+2025-12-19 16:11:41 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2秒后进行子道下降测试
+2025-12-19 16:11:43 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至子道
+2025-12-19 16:11:43 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 16:11:43 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:11:43 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至子道开始
+2025-12-19 16:11:45 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至子道完成（driving: false）...
+2025-12-19 16:11:45 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:11:52 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至子道已完成，driving为false
+2025-12-19 16:11:52 | INFO     | tests.test_production_auto:test_lift_up_down:793 - 开始每隔1s刷新state，等待driving为false...
+2025-12-19 16:11:52 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:11:53 | INFO     | tests.test_production_auto:test_lift_up_down:795 - 换向至子道已完成，driving为false
+2025-12-19 16:11:53 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动下降
+2025-12-19 16:11:53 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_LIFT_DOWN (289), payload={'cmdtype': 289}
+2025-12-19 16:11:53 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:11:53 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动下降开始
+2025-12-19 16:11:55 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动下降完成（driving: false）...
+2025-12-19 16:11:55 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:11:57 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动下降已完成，driving为false
+2025-12-19 16:11:57 | INFO     | tests.test_production_auto:test_lift_up_down:825 - 子道下降后状态:
+
+position: -0.0006224783719517291
+expected_position: 0.0
+tolerance: 0.001
+load: False
+expected_load: False
+driving: False
+motor_lift.position: -0.0006224783719517291
+            
+2025-12-19 16:11:57 | INFO     | tests.test_production_auto:test_lift_up_down:837 - ✓ position (-0.0006224783719517291) 与期望值 (0.0) 的误差 (0.0006224783719517291) <= 0.001
+2025-12-19 16:11:57 | INFO     | tests.test_production_auto:test_lift_up_down:847 - ✓ load (False) == False，满足条件
+2025-12-19 16:11:57 | INFO     | tests.test_production_auto:test_lift_up_down:856 - ✓ 子道下降测试通过：所有验证条件均满足
+2025-12-19 16:11:57 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:11:57 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection

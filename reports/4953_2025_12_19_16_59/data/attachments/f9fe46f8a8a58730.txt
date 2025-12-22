@@ -1,0 +1,20 @@
+INFO     paramiko.transport:transport.py:1938 Connected (version 2.0, client OpenSSH_8.2p1)
+INFO     paramiko.transport:transport.py:1938 Authentication (publickey) failed.
+INFO     paramiko.transport:transport.py:1938 Authentication (password) successful!
+INFO     paramiko.transport.sftp:sftp.py:169 [chan 0] Opened sftp connection (server version 3)
+INFO     paramiko.transport.sftp:sftp.py:169 [chan 0] sftp session closed.
+INFO     paramiko.transport:transport.py:1938 Connected (version 2.0, client OpenSSH_8.2p1)
+INFO     paramiko.transport:transport.py:1938 Authentication (publickey) failed.
+INFO     paramiko.transport:transport.py:1938 Authentication (password) successful!
+INFO     paramiko.transport.sftp:sftp.py:169 [chan 0] Opened sftp connection (server version 3)
+INFO     paramiko.transport.sftp:sftp.py:169 [chan 0] sftp session closed.
+INFO     paramiko.transport:transport.py:1938 Connected (version 2.0, client OpenSSH_8.2p1)
+INFO     paramiko.transport:transport.py:1938 Authentication (publickey) failed.
+INFO     paramiko.transport:transport.py:1938 Authentication (password) successful!
+INFO     paramiko.transport.sftp:sftp.py:169 [chan 0] Opened sftp connection (server version 3)
+INFO     paramiko.transport.sftp:sftp.py:169 [chan 0] sftp session closed.
+INFO     paramiko.transport:transport.py:1938 Connected (version 2.0, client OpenSSH_8.2p1)
+INFO     paramiko.transport:transport.py:1938 Authentication (publickey) failed.
+INFO     paramiko.transport:transport.py:1938 Authentication (password) successful!
+INFO     paramiko.transport.sftp:sftp.py:169 [chan 0] Opened sftp connection (server version 3)
+INFO     paramiko.transport.sftp:sftp.py:169 [chan 0] sftp session closed.

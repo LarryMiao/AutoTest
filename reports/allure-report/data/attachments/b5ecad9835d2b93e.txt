@@ -1,0 +1,12 @@
+2025-10-29 19:57:49 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: RESET (296), payload={'cmdtype': 296}
+2025-10-29 19:57:49 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-10-29 19:57:49 | INFO     | autotest.core.influx:_connect:49 - Connected to InfluxDB v2.x at http://10.12.13.118:8086
+2025-10-29 19:57:49 | ERROR    | autotest.core.influx:write_assert:166 - Failed to write assert to InfluxDB: (404)
+Reason: Not Found
+HTTP response headers: HTTPHeaderDict({'Content-Type': 'application/json', 'Request-Id': '7f03072e-b4be-11f0-8009-e88088002533', 'X-Influxdb-Build': 'OSS', 'X-Influxdb-Error': 'database not found: "rgv"', 'X-Influxdb-Version': '1.8.10', 'X-Request-Id': '7f03072e-b4be-11f0-8009-e88088002533', 'Date': 'Wed, 29 Oct 2025 11:57:51 GMT', 'Content-Length': '40'})
+HTTP response body: {"error":"database not found: \"rgv\""}
+
+
+2025-10-29 19:57:49 | INFO     | autotest.core.influx:close:270 - Closed InfluxDB connection
+2025-10-29 19:57:49 | ERROR    | autotest.core.notifier:send_markdown:114 - Failed to send DingTalk markdown: HTTPSConnectionPool(host='oapi.dingtalk.com', port=443): Max retries exceeded with url: /robot/send?access_token=XXX (Caused by ProxyError('Unable to connect to proxy', FileNotFoundError(2, 'No such file or directory')))
+2025-10-29 19:57:49 | INFO     | autotest.core.influx:close:270 - Closed InfluxDB connection

@@ -1,0 +1,41 @@
+2025-12-19 16:17:38 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至母道
+2025-12-19 16:17:38 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_MOTHER (278), payload={'cmdtype': 278}
+2025-12-19 16:17:38 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:17:38 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至母道开始
+2025-12-19 16:17:40 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至母道完成（driving: false）...
+2025-12-19 16:17:40 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:17:42 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至母道已完成，driving为false
+2025-12-19 16:17:42 | INFO     | tests.test_production_auto:test_direction_switch:341 - 开始每隔1s刷新state，等待driving为false...
+2025-12-19 16:17:42 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:17:44 | INFO     | tests.test_production_auto:test_direction_switch:343 - 母道换向已完成，driving为false
+2025-12-19 16:17:45 | INFO     | tests.test_production_auto:test_direction_switch:364 - 母道换向后状态:
+
+position: -0.03500000014901161
+expected_position: -0.035
+tolerance: 0.001
+driving: False
+motor_lift.position: -0.03500000014901161
+            
+2025-12-19 16:17:45 | INFO     | tests.test_production_auto:test_direction_switch:376 - ✓ 母道换向成功: position (-0.03500000014901161) 与期望值 (-0.035) 的误差 (1.490116086078075e-10) <= 0.001
+2025-12-19 16:17:45 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待2秒后进行子道换向测试
+2025-12-19 16:17:47 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 换向至子道
+2025-12-19 16:17:47 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SWITCH_TO_SON (277), payload={'cmdtype': 277}
+2025-12-19 16:17:47 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:17:47 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待换向至子道开始
+2025-12-19 16:17:49 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待换向至子道完成（driving: false）...
+2025-12-19 16:17:49 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:17:51 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 换向至子道已完成，driving为false
+2025-12-19 16:17:51 | INFO     | tests.test_production_auto:test_direction_switch:392 - 开始每隔1s刷新state，等待driving为false...
+2025-12-19 16:17:51 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:17:51 | INFO     | tests.test_production_auto:test_direction_switch:394 - 子道换向已完成，driving为false
+2025-12-19 16:17:51 | INFO     | tests.test_production_auto:test_direction_switch:415 - 子道换向后状态:
+
+position: -0.0006501991883851588
+expected_position: 0.0
+tolerance: 0.001
+driving: False
+motor_lift.position: -0.0006501991883851588
+            
+2025-12-19 16:17:51 | INFO     | tests.test_production_auto:test_direction_switch:427 - ✓ 子道换向成功: position (-0.0006501991883851588) 与期望值 (0.0) 的误差 (0.0006501991883851588) <= 0.001
+2025-12-19 16:17:51 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:17:51 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection

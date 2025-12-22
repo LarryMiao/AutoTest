@@ -1,0 +1,6 @@
+
+m_hall_value: -0.00023919044178910553
+storage_x: 2
+storage_y: 2
+driving: False
+            

@@ -1,0 +1,27 @@
+2025-12-19 16:17:28 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: MODE_SEMI_AUTO (51), payload={'cmdtype': 51}
+2025-12-19 16:17:28 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:17:28 | INFO     | tests.test_production_auto:test_son_track_movement:244 - 已切换到半自动模式
+2025-12-19 16:17:28 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待模式切换完成
+2025-12-19 16:17:30 | INFO     | autotest.utils.timeouts:execute_action_and_wait:129 - 执行动作: 半自动子道行走至(1,2,1)
+2025-12-19 16:17:30 | INFO     | autotest.clients.main_client:send_control:130 - Sending control command: SEMI_SON_MOVE (279), payload={'cmdtype': 279, 'x': 1.0, 'y': 2.0, 'z': 1.0}
+2025-12-19 16:17:30 | INFO     | autotest.clients.main_client:send_control:141 - Control response: {'ok': True}
+2025-12-19 16:17:30 | INFO     | autotest.utils.timeouts:wait_seconds:96 - Waiting 2s: 等待半自动子道行走至(1,2,1)开始
+2025-12-19 16:17:32 | INFO     | autotest.utils.timeouts:execute_action_and_wait:133 - 开始每隔1s刷新state，等待半自动子道行走至(1,2,1)完成（driving: false）...
+2025-12-19 16:17:32 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:17:37 | INFO     | autotest.utils.timeouts:execute_action_and_wait:135 - 半自动子道行走至(1,2,1)已完成，driving为false
+2025-12-19 16:17:37 | INFO     | tests.test_production_auto:test_son_track_movement:252 - 开始每隔1s刷新state，等待driving为false...
+2025-12-19 16:17:37 | INFO     | autotest.clients.main_client:wait_driving_stopped:201 - Waiting for car to stop...
+2025-12-19 16:17:37 | INFO     | tests.test_production_auto:test_son_track_movement:254 - 行走已完成，driving为false
+2025-12-19 16:17:37 | INFO     | tests.test_production_auto:test_son_track_movement:271 - 当前状态:
+
+s_hall_value: 0.0013325990876182914
+storage_x: 1
+storage_y: 2
+driving: False
+            
+2025-12-19 16:17:37 | INFO     | tests.test_production_auto:test_son_track_movement:285 - ✓ s_hall_value的绝对值 (0.0013325990876182914) < 0.002，满足条件
+2025-12-19 16:17:37 | INFO     | tests.test_production_auto:test_son_track_movement:293 - ✓ storage_x (1) == 1，满足条件
+2025-12-19 16:17:37 | INFO     | tests.test_production_auto:test_son_track_movement:301 - ✓ storage_y (2) == 2，满足条件
+2025-12-19 16:17:37 | INFO     | tests.test_production_auto:test_son_track_movement:310 - ✓ 所有验证条件均满足，测试通过
+2025-12-19 16:17:37 | INFO     | autotest.core.influx:_connect:40 - Connected to InfluxDB v1.x at 10.12.13.118:8086
+2025-12-19 16:17:38 | INFO     | autotest.core.influx:close:395 - Closed InfluxDB connection

@@ -1,0 +1,1 @@
+[{"uid":"8af3939dca9f191f","name":"探货避障测试","time":{"start":1766136525352,"stop":1766136614196,"duration":88844},"status":"passed","severity":"normal"},{"uid":"d681a6f6a3c6d331","name":"负载循环测试","time":{"start":1766136614316,"stop":1766136645469,"duration":31153},"status":"failed","severity":"normal"}]

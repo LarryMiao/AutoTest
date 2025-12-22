@@ -1,0 +1,20 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"负载循环测试
+        
+        测试步骤：
+        1. 切换到半自动模式
+        2. 执行200个循环，每个循环包含：
+           - 半自动顶升
+           - 半自动子道行走至(1,2,1)
+           - 半自动切换母道
+           - 半自动母道行走（3，2，1）
+           - 半自动切换子道
+           - 半自动切换母道
+           - 半自动母道行走（1，2，1）
+           - 半自动切换子道
+           - 半自动子道行走至(1,7,1)
+           - 半自动下降
+        3. 每个动作指令发出后2s开始检测state，driving为false时，再发下一条指令
+        4. 期间每1s检测state，如果fatal=true，用例失败
+        5. 如果200个循环执行完，没有fatal则说明执行成功
+        ","173738","负载循环测试","tests","2025-12-19","failed","2025-12-19","TestProductionAuto","test_production_auto","",""

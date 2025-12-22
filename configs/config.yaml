@@ -1,0 +1,46 @@
+robot:
+  base_url: http://192.168.9.124:9999
+  robot_id: '4953'
+influxdb:
+  enable: true
+  url: http://10.12.13.118:8086
+  org: zk
+  token: YOUR_TOKEN
+  bucket: rgv
+  v1_compat: true
+  host: 10.12.13.118
+  port: 8086
+  username: admin
+  password: '11111'
+  database: rgv
+mysql:
+  enable: true
+  host: 10.12.13.118
+  port: 3306
+  user: ss
+  password: 2CFXyJcU@Ks0
+  db: autotest
+dingtalk:
+  enable: true
+  webhook: https://oapi.dingtalk.com/robot/send?access_token=1e55e8eaeeb54c63668b8f98a44675a035ae82f181f68b5d9937c1e627d817c0
+  secret: ''
+ssh:
+  host: 192.168.9.124
+  port: 22
+  username: root
+  password: linaro
+  key_file: ~/.ssh/id_rsa
+wcs:
+  host: 10.12.13.118
+  port: 8080
+  username: zikoo
+  password: Zikoo@123
+web:
+  host: 192.168.2.186
+  port: 8000
+test:
+  odom_tol_mm: 2
+  calib_tol_mm: 3
+  wait_move_sec: 2
+  ping_target: 10.12.13.118
+  ping_count: 30
