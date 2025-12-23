@@ -31,6 +31,7 @@ ssh:
   password: linaro
   key_file: ~/.ssh/id_rsa
 wcs:
+  base_url: http://10.12.13.118:8080
   host: 10.12.13.118
   port: 8080
   username: zikoo

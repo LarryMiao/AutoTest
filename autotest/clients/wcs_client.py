@@ -164,7 +164,8 @@ class MockWcsClient(WcsClient):
 class RealWcsClient(WcsClient):
     """真实 WCS 客户端"""
     
-    def __init__(self, host: str, port: int, username: str, password: str, robot_id: Optional[str] = None, timeout: int = 30):
+    def __init__(self, host: str, port: int, username: str, password: str,
+                 robot_id: Optional[str] = None, timeout: int = 30, base_url: Optional[str] = None):
         """
         初始化 WCS 客户端
         
@@ -175,6 +176,7 @@ class RealWcsClient(WcsClient):
             password: 登录密码
             robot_id: 机器人ID，用于手动任务接口（可选，可从config中获取）
             timeout: 请求超时时间（秒）
+            base_url: 完整 WCS 地址（如 http://10.12.13.118:8080），提供则优先使用
         """
         self.host = host
         self.port = port
@@ -182,13 +184,22 @@ class RealWcsClient(WcsClient):
         self.password = password
         self.robot_id = robot_id
         self.timeout = timeout
-        self.base_url = f"http://{host}:{port}"
+        self.base_url = base_url.rstrip("/") if base_url else f"http://{host}:{port}"
         self._access_token: Optional[str] = None
         self._token_expires_at: Optional[float] = None
+        self._token_type: str = ""
         
         logger.info(f"RealWcsClient initialized: {self.base_url}, username={username}, robot_id={robot_id}")
         # 初始化时自动登录
         self.login()
+
+    def _build_url(self, path: str) -> str:
+        """构造完整 URL"""
+        if path.startswith("http://") or path.startswith("https://"):
+            return path
+        if not path.startswith("/"):
+            path = f"/{path}"
+        return f"{self.base_url}{path}"
     
     def login(self) -> bool:
         """
@@ -197,7 +208,7 @@ class RealWcsClient(WcsClient):
         Returns:
             是否登录成功
         """
-        login_url = f"{self.base_url}/wcs/login"
+        login_url = self._build_url("/wcs/login")
         login_data = {
             "username": self.username,
             "password": self.password
@@ -215,6 +226,7 @@ class RealWcsClient(WcsClient):
             
             result = response.json()
             self._access_token = result.get("access_token")
+            self._token_type = (result.get("token_type") or "").strip()
             expires_in = result.get("expires_in", 99999)
             
             if self._access_token:
@@ -239,8 +251,11 @@ class RealWcsClient(WcsClient):
     def _get_headers(self) -> Dict[str, str]:
         """获取请求头，包含Authorization"""
         self._ensure_token_valid()
+        token = self._access_token or ""
+        if token and self._token_type and not token.startswith(f"{self._token_type} "):
+            token = f"{self._token_type} {token}"
         return {
-            "Authorization": self._access_token or "",
+            "Authorization": token,
             "Content-Type": "application/json"
         }
     
@@ -442,7 +457,7 @@ class RealWcsClient(WcsClient):
         headers = self._get_headers()
         
         # 构建请求体，固定使用areaId=1
-        url = f"{self.base_url}/wcs/engineer/device/manage/rgv/info/page"
+        url = self._build_url("/wcs/engineer/device/manage/rgv/info/page")
         payload = {
             "areaId": 1
         }
@@ -575,7 +590,7 @@ class RealWcsClient(WcsClient):
         # 先尝试S，如果成功就返回，否则再试R
         for suffix in ['S', 'R']:
             map_name = f"{map_name_template}{suffix}"
-            url = f"{self.base_url}/wcs/engineer/device/manage/position/correction"
+            url = self._build_url("/wcs/engineer/device/manage/position/correction")
             payload = {
                 "rgvId": rgv_id,
                 "areaId": area_id,
@@ -674,7 +689,7 @@ class RealWcsClient(WcsClient):
         headers = self._get_headers()
         
         # 构建请求体
-        url = f"{self.base_url}/wcs/engineer/device/manage/model/change"
+        url = self._build_url("/wcs/engineer/device/manage/model/change")
         payload = {
             "rgvId": rgv_id,
             "model": model
@@ -807,7 +822,7 @@ class RealWcsClient(WcsClient):
         headers = self._get_headers()
         
         # 构建请求体
-        url = f"{self.base_url}/wcs/engineer/device/manage/rgv/add/manual/task"
+        url = self._build_url("/wcs/engineer/device/manage/rgv/add/manual/task")
         payload = {
             "rgvId": rgv_id,
             "action": action,
@@ -840,8 +855,3 @@ class RealWcsClient(WcsClient):
                 except:
                     logger.error(f"Error response text: {e.response.text}")
             raise
-
-
-
-
-

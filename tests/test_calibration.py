@@ -291,6 +291,18 @@ class TestCalibration:
                 # 计算新补偿值
                 new_compensate_scout1 = int(round(EXPECTED_DISTANCE_MM - scout1_mm + current_compensate_scout1))
                 new_compensate_son1 = int(round(EXPECTED_DISTANCE_MM - son1_mm + current_compensate_son1))
+
+                # 补偿变更幅度校验：超出±60 判失败并记录
+                def _assert_delta_within_limit(name: str, old: int, new: int, limit: int = 60):
+                    delta = new - old
+                    if abs(delta) > limit:
+                        detail = f"{name} 补偿变更超限: 当前={old}mm, 新值={new}mm, 变更={delta}mm, 限制=±{limit}mm"
+                        logger.error(detail)
+                        allure.attach(detail, f"{name} 补偿超限", allure.attachment_type.TEXT)
+                        pytest.fail(detail)
+
+                _assert_delta_within_limit("scout1", current_compensate_scout1, new_compensate_scout1)
+                _assert_delta_within_limit("son1", current_compensate_son1, new_compensate_son1)
                 
                 logger.info(f"计算新补偿值:")
                 logger.info(f"  scout1: 期望值={EXPECTED_DISTANCE_MM}mm - 实际值={scout1_mm:.2f}mm + 当前补偿={current_compensate_scout1}mm = 新补偿={new_compensate_scout1}mm")
@@ -461,6 +473,14 @@ class TestCalibration:
                 
                 # 计算新补偿值
                 new_compensate_mom2 = int(round(EXPECTED_DISTANCE_MM - mom2_mm + current_compensate_mom2))
+
+                # 补偿变更幅度校验
+                delta_mom2 = new_compensate_mom2 - current_compensate_mom2
+                if abs(delta_mom2) > 60:
+                    detail = f"mom2 补偿变更超限: 当前={current_compensate_mom2}mm, 新值={new_compensate_mom2}mm, 变更={delta_mom2}mm, 限制=±60mm"
+                    logger.error(detail)
+                    allure.attach(detail, "mom2 补偿超限", allure.attachment_type.TEXT)
+                    pytest.fail(detail)
                 
                 logger.info(f"计算新补偿值:")
                 logger.info(f"  mom2: 期望值={EXPECTED_DISTANCE_MM}mm - 实际值={mom2_mm:.2f}mm + 当前补偿={current_compensate_mom2}mm = 新补偿={new_compensate_mom2}mm")
@@ -597,6 +617,18 @@ class TestCalibration:
                 # 计算新补偿值
                 new_compensate_scout2 = int(round(EXPECTED_DISTANCE_MM - scout2_mm + current_compensate_scout2))
                 new_compensate_son2 = int(round(EXPECTED_DISTANCE_MM - son2_mm + current_compensate_son2))
+
+                # 补偿变更幅度校验
+                def _assert_delta_within_limit(name: str, old: int, new: int, limit: int = 60):
+                    delta = new - old
+                    if abs(delta) > limit:
+                        detail = f"{name} 补偿变更超限: 当前={old}mm, 新值={new}mm, 变更={delta}mm, 限制=±{limit}mm"
+                        logger.error(detail)
+                        allure.attach(detail, f"{name} 补偿超限", allure.attachment_type.TEXT)
+                        pytest.fail(detail)
+
+                _assert_delta_within_limit("scout2", current_compensate_scout2, new_compensate_scout2)
+                _assert_delta_within_limit("son2", current_compensate_son2, new_compensate_son2)
                 
                 logger.info(f"计算新补偿值:")
                 logger.info(f"  scout2: 期望值={EXPECTED_DISTANCE_MM}mm - 实际值={scout2_mm:.2f}mm + 当前补偿={current_compensate_scout2}mm = 新补偿={new_compensate_scout2}mm")

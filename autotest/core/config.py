@@ -76,6 +76,7 @@ class SSHConfig(BaseSettings):
 
 class WCSConfig(BaseSettings):
     """WCS 配置"""
+    base_url: Optional[str] = Field(default=None)
     host: str = Field(default="10.12.13.118")
     port: int = Field(default=8080)
     username: str = Field(default="zikoo")
@@ -226,4 +227,3 @@ def reload_config(config_path: Optional[str] = None):
     global _config
     _config = AppConfig(config_path)
     return _config
-

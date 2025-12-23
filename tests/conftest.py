@@ -6,6 +6,7 @@ import os
 import json
 from pathlib import Path
 from typing import Optional
+from datetime import datetime
 
 import pytest
 import allure
@@ -25,6 +26,14 @@ from autotest.utils.ping_monitor import PingMonitor
 
 # 全局ping监控器（用于在session开始时启动）
 _global_ping_monitor: Optional[PingMonitor] = None
+_mysql_tracking = {
+    "client": None,
+    "plan_id": None,
+    "run_id": None,
+    "passed": 0,
+    "failed": 0,
+    "total": 0,
+}
 
 
 # 配置 loguru
@@ -67,9 +76,20 @@ def wcs_client(config):
         port=config.wcs.port,
         username=config.wcs.username,
         password=config.wcs.password,
-        robot_id=config.robot.robot_id
+        robot_id=config.robot.robot_id,
+        base_url=config.wcs.base_url
     )
     yield client
+
+
+@pytest.fixture(scope="function", autouse=True)
+def ensure_wcs_login(wcs_client):
+    """每个测试开始前登录 WCS 以获取最新 token"""
+    try:
+        wcs_client.login()
+    except Exception as e:
+        logger.warning(f"WCS login failed before test: {e}")
+    yield
 
 
 @pytest.fixture(scope="session")
@@ -167,6 +187,37 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "production: 生产自动化测试")
 
 
+def _start_mysql_run():
+    """初始化 MySQL 记录，创建 plan 和 run"""
+    config = get_config()
+    if not config.mysql.enable:
+        return
+    try:
+        client = MySQLClient(config.mysql)
+        plan_id = client.create_plan(
+            name=f"pytest_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+            robot_id=config.robot.robot_id,
+            config={"robot_id": config.robot.robot_id}
+        )
+        run_id = client.create_run(plan_id=plan_id)
+        _mysql_tracking.update({
+            "client": client,
+            "plan_id": plan_id,
+            "run_id": run_id,
+            "passed": 0,
+            "failed": 0,
+            "total": 0,
+        })
+        logger.info(f"MySQL 记录启动: plan_id={plan_id}, run_id={run_id}")
+    except Exception as e:
+        logger.error(f"初始化 MySQL 记录失败: {e}")
+
+
+def pytest_sessionstart(session):
+    """测试会话开始时启动 MySQL 记录"""
+    _start_mysql_run()
+
+
 def pytest_collection_modifyitems(config, items):
     """
     测试用例收集后的钩子
@@ -203,6 +254,28 @@ def pytest_sessionfinish(session, exitstatus):
         _global_ping_monitor.stop()
         _global_ping_monitor = None
         logger.info("测试会话结束，Ping监控器已停止")
+
+    # 更新 MySQL run 状态并关闭连接
+    client = _mysql_tracking.get("client")
+    run_id = _mysql_tracking.get("run_id")
+    if client and run_id:
+        total = _mysql_tracking.get("total", 0)
+        failed = _mysql_tracking.get("failed", 0)
+        passed = _mysql_tracking.get("passed", 0)
+        status = "passed" if failed == 0 else "failed"
+        pass_rate = (passed / total * 100) if total > 0 else 0.0
+        try:
+            client.update_run(
+                run_id=run_id,
+                status=status,
+                pass_rate=pass_rate,
+                allure_path=""
+            )
+            logger.info(f"MySQL run 更新完成: run_id={run_id}, status={status}, pass_rate={pass_rate:.2f}%")
+        except Exception as e:
+            logger.error(f"更新 MySQL run 失败: {e}")
+        finally:
+            client.close()
 
 
 @pytest.hookimpl(trylast=True, hookwrapper=True)
@@ -257,3 +330,28 @@ def pytest_runtest_makereport(item, call):
             except Exception as e:
                 logger.error(f"Failed to send DingTalk notification: {e}")
 
+        # 记录到 MySQL
+        client = _mysql_tracking.get("client")
+        run_id = _mysql_tracking.get("run_id")
+        if client and run_id:
+            try:
+                suite = item.parent.name if item.parent else "unknown"
+                case = item.name
+                status = "pass" if report.passed else "fail"
+                duration_ms = int(report.duration * 1000) if hasattr(report, "duration") else 0
+                error_summary = str(report.longrepr)[:500] if report.failed else ""
+                client.create_case(
+                    run_id=run_id,
+                    suite=suite,
+                    name=case,
+                    status=status,
+                    duration_ms=duration_ms,
+                    error_summary=error_summary
+                )
+                _mysql_tracking["total"] = _mysql_tracking.get("total", 0) + 1
+                if report.passed:
+                    _mysql_tracking["passed"] = _mysql_tracking.get("passed", 0) + 1
+                else:
+                    _mysql_tracking["failed"] = _mysql_tracking.get("failed", 0) + 1
+            except Exception as e:
+                logger.error(f"写入 MySQL 用例记录失败: {e}")

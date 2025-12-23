@@ -56,6 +56,7 @@ class TestConfig(BaseModel):
     enable_influxdb: bool = True
     enable_mysql: bool = True
     enable_dingtalk: bool = False
+    rerun_failed: bool = False  # 是否仅重跑上次失败用例（pytest --lf）
 
 
 class TestRunStatus(BaseModel):
@@ -186,22 +187,28 @@ def run_test_task(run_id: int, config: TestConfig):
         # 设置环境变量确保 UTF-8 编码（提前定义，供所有分支使用）
         env = os.environ.copy()
         env['PYTHONIOENCODING'] = 'utf-8'
+        # 若前端传入 base_url/robot_id，写入环境变量以隔离多车测试
+        if config.base_url:
+            env['ROBOT_BASE_URL'] = config.base_url
+        if config.robot_id:
+            env['ROBOT_ROBOT_ID'] = config.robot_id
         
         # Allure 报告
         logger.info(f"Allure reporting enabled: {config.enable_allure}")
         test_runs[run_id]["logs"].append(f"Allure 报告: {'启用' if config.enable_allure else '禁用'}")
         
         if config.enable_allure:
-            # 清空旧的 allure-results 数据，避免混淆（使用绝对路径）
-            allure_results_dir = project_root / "reports" / "allure-results"
+            # 为当前 run 使用独立的 allure-results 目录，避免并发冲突
+            allure_results_dir = project_root / "reports" / f"allure-results-run-{run_id}"
             if allure_results_dir.exists():
                 shutil.rmtree(allure_results_dir)
-                logger.info(f"Cleared existing allure-results directory")
+                logger.info(f"Cleared existing allure-results directory for run {run_id}")
             allure_results_dir.mkdir(parents=True, exist_ok=True)
             logger.info(f"Allure results directory: {allure_results_dir.absolute()}")
             
             # 使用绝对路径传递给 pytest
             cmd.extend(["--alluredir", str(allure_results_dir)])
+            test_runs[run_id]["allure_results_dir"] = str(allure_results_dir)
             test_runs[run_id]["logs"].append(f"已配置 Allure 报告目录: {allure_results_dir.absolute()}")
         else:
             logger.info("Allure reporting is disabled, skipping report generation")
@@ -236,7 +243,8 @@ def run_test_task(run_id: int, config: TestConfig):
             # 将测试计划中的测试转换为 pytest 参数
             test_files = []
             # 存储测试配置到临时JSON文件，供测试函数读取
-            test_plan_config_file = project_root / "reports" / "allure-results" / "test_plan_config.json"
+            current_allure_dir = Path(test_runs[run_id].get("allure_results_dir", project_root / "reports" / "allure-results"))
+            test_plan_config_file = current_allure_dir / "test_plan_config.json"
             test_plan_config = {}
             # 记录每个test_id的执行顺序和配置（用于处理同一test_id多次出现的情况）
             test_execution_configs = []  # [{test_id: str, config: dict, execution_index: int}, ...]
@@ -350,6 +358,8 @@ def run_test_task(run_id: int, config: TestConfig):
             
             if test_files:
                 cmd.extend(test_files)
+                if config.rerun_failed:
+                    cmd.append("--lf")
             else:
                 raise ValueError("测试计划中没有有效的测试用例")
                 
@@ -415,10 +425,12 @@ def run_test_task(run_id: int, config: TestConfig):
                 elif test == "production_full_workflow":
                     # 完整测试流程：按顺序执行所有测试
                     test_files.append("tests/test_production_auto.py::TestProductionAuto::test_full_production_workflow")
-               # 可以添加更多测试映射
+                # 可以添加更多测试映射
             
             if test_files:
                 cmd.extend(test_files)
+                if config.rerun_failed:
+                    cmd.append("--lf")
             else:
                 # 如果没有匹配的测试，运行所有测试
                 cmd.append("tests/test_motion_semiauto.py")
@@ -489,8 +501,8 @@ def run_test_task(run_id: int, config: TestConfig):
         # 生成 Allure 报告（无论成功失败都生成）
         if config.enable_allure:
             try:
-                # 检查 allure-results 是否有数据（使用绝对路径，与上面保持一致）
-                allure_results_dir = project_root / "reports" / "allure-results"
+                # 检查 allure-results 是否有数据（使用当前 run 的目录）
+                allure_results_dir = Path(test_runs.get(run_id, {}).get("allure_results_dir", project_root / "reports" / "allure-results"))
                 logger.info(f"Checking for allure results in: {allure_results_dir.absolute()}")
                 
                 # 等待最多 5 秒确保文件写入完成
@@ -1570,6 +1582,12 @@ def get_simple_html():
                            style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
                 </div>
             </div>
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">机器人/上位机 Base URL（可选，多车隔离）</label>
+                <input type="text" id="config-base-url" placeholder="例如: http://10.12.13.200:9999" 
+                       style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
+                <small style="color:#666;">如不填，默认使用 Host 拼接 9999</small>
+            </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                 <div>
                     <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">SSH 用户名</label>
@@ -1600,6 +1618,12 @@ def get_simple_html():
             <div class="controls">
                 <button class="btn btn-primary" id="btn-start">▶️ 启动测试</button>
                 <button class="btn btn-danger" id="btn-stop" disabled>⏹️ 停止测试</button>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+                <label style="display:flex; align-items:center; gap:6px; font-size:14px; color:#333;">
+                    <input type="checkbox" id="rerun-failed-checkbox">
+                    仅重跑上次失败用例（pytest --lf）
+                </label>
             </div>
         </div>
         
@@ -1818,7 +1842,10 @@ def get_simple_html():
                         selected_tests: isAutoTest ? ['production_full_workflow'] : selectedTests,
                         use_test_plan: false,
                         test_plan_path: null,
-                        enable_allure: true
+                        enable_allure: true,
+                        rerun_failed: document.getElementById('rerun-failed-checkbox').checked,
+                        base_url: document.getElementById('config-base-url').value.trim() || null,
+                        robot_id: document.getElementById('config-robot-id').value.trim() || null
                     })
                 });
                 
@@ -2057,23 +2084,25 @@ def get_simple_html():
         
         // 加载配置
         async function loadConfig() {
-            try {
-                const res = await fetch('/api/config');
-                const data = await res.json();
-                
-                document.getElementById('config-host').value = data.host || '';
-                document.getElementById('config-robot-id').value = data.robot_id || '';
-                document.getElementById('config-ssh-username').value = data.ssh_username || '';
-                document.getElementById('config-ssh-password').value = data.ssh_password || '';
-            } catch (err) {
-                console.error('加载配置失败:', err);
-            }
+        try {
+            const res = await fetch('/api/config');
+            const data = await res.json();
+            
+            document.getElementById('config-host').value = data.host || '';
+            document.getElementById('config-robot-id').value = data.robot_id || '';
+            document.getElementById('config-base-url').value = data.base_url || '';
+            document.getElementById('config-ssh-username').value = data.ssh_username || '';
+            document.getElementById('config-ssh-password').value = data.ssh_password || '';
+        } catch (err) {
+            console.error('加载配置失败:', err);
+        }
         }
         
         // 保存配置
         document.getElementById('btn-save-config').onclick = async () => {
             const host = document.getElementById('config-host').value.trim();
             const robotId = document.getElementById('config-robot-id').value.trim();
+            const baseUrl = document.getElementById('config-base-url').value.trim();
             const sshUsername = document.getElementById('config-ssh-username').value.trim();
             const sshPassword = document.getElementById('config-ssh-password').value.trim();
             const statusEl = document.getElementById('config-save-status');
@@ -2108,6 +2137,7 @@ def get_simple_html():
                     body: JSON.stringify({
                         host: host,
                         robot_id: robotId,
+                        base_url: baseUrl || null,
                         ssh_username: sshUsername || null,
                         ssh_password: sshPassword || null
                     })
