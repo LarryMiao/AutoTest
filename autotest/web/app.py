@@ -13,6 +13,7 @@ from pathlib import Path
 import threading
 import json
 import yaml
+import uuid
 
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
@@ -39,6 +40,10 @@ reports_dir_str = str(reports_dir.resolve())
 app.mount("/reports", StaticFiles(directory=reports_dir_str), name="reports")
 logger.info(f"Mounted reports directory: {reports_dir.resolve()}")
 
+# 车辆配置存储
+vehicle_store_path = project_root / "configs" / "vehicles.json"
+vehicle_lock = threading.Lock()
+
 # 全局变量：测试运行状态
 test_runs: Dict[int, Dict[str, Any]] = {}
 current_run_id = 0
@@ -57,6 +62,10 @@ class TestConfig(BaseModel):
     enable_mysql: bool = True
     enable_dingtalk: bool = False
     rerun_failed: bool = False  # 是否仅重跑上次失败用例（pytest --lf）
+    vehicle_id: Optional[str] = None  # 关联的车辆ID
+    host: Optional[str] = None
+    ssh_username: Optional[str] = None
+    ssh_password: Optional[str] = None
 
 
 class TestRunStatus(BaseModel):
@@ -86,10 +95,84 @@ OTATYPE_MAP: Dict[int, str] = {
 }
 
 
+def _load_vehicle_store() -> Dict[str, Any]:
+    """加载车辆存储文件，若不存在则使用当前配置初始化"""
+    with vehicle_lock:
+        if not vehicle_store_path.exists():
+            current_cfg = get_config()
+            default_vehicle = {
+                "vehicle_id": f"{current_cfg.robot.robot_id}@{current_cfg.ssh.host}",
+                "host": current_cfg.ssh.host,
+                "robot_id": current_cfg.robot.robot_id,
+                "ssh_username": current_cfg.ssh.username,
+                "ssh_password": current_cfg.ssh.password,
+                "base_url": current_cfg.robot.base_url,
+            }
+            vehicle_store_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(vehicle_store_path, "w", encoding="utf-8") as f:
+                json.dump({"vehicles": [default_vehicle], "active_vehicle_id": default_vehicle["vehicle_id"]}, f, ensure_ascii=False, indent=2)
+
+        with open(vehicle_store_path, "r", encoding="utf-8") as f:
+            data = json.load(f) or {}
+            if "vehicles" not in data:
+                data["vehicles"] = []
+            return data
+
+
+def _save_vehicle_store(data: Dict[str, Any]):
+    with vehicle_lock:
+        vehicle_store_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(vehicle_store_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def _apply_vehicle_to_config(vehicle: VehicleConfig):
+    """将车辆配置写入全局config.yaml，保持与现有流程兼容"""
+    config_file = project_root / "configs" / "config.yaml"
+    if not config_file.exists():
+        raise HTTPException(status_code=404, detail="配置文件不存在")
+
+    with open(config_file, "r", encoding="utf-8") as f:
+        config_dict = yaml.safe_load(f) or {}
+
+    if "robot" not in config_dict:
+        config_dict["robot"] = {}
+    if "ssh" not in config_dict:
+        config_dict["ssh"] = {}
+
+    base_url = vehicle.base_url or f"http://{vehicle.host}:9999"
+    config_dict["robot"]["base_url"] = base_url
+    config_dict["robot"]["robot_id"] = vehicle.robot_id
+    config_dict["ssh"]["host"] = vehicle.host
+    if vehicle.ssh_username is not None:
+        config_dict["ssh"]["username"] = vehicle.ssh_username
+    if vehicle.ssh_password is not None:
+        config_dict["ssh"]["password"] = vehicle.ssh_password
+
+    with open(config_file, "w", encoding="utf-8") as f:
+        yaml.dump(config_dict, f, allow_unicode=True, default_flow_style=False, sort_keys=False)
+
+    reload_config(str(config_file))
+
+
 class OTAStartRequest(BaseModel):
     """OTA 启动请求"""
     otatype: int
     otapath: Optional[str] = None
+
+
+class VehicleConfig(BaseModel):
+    """单车配置"""
+    vehicle_id: Optional[str] = None
+    host: str
+    robot_id: str
+    ssh_username: Optional[str] = None
+    ssh_password: Optional[str] = None
+    base_url: Optional[str] = None
+
+
+class VehicleSelectRequest(BaseModel):
+    vehicle_id: str
 
 
 def _get_robot_endpoint(path: str) -> str:
@@ -584,11 +667,17 @@ def run_test_task(run_id: int, config: TestConfig):
                         text=True,
                     timeout=30
                 )
-                    
+
                     if result.returncode == 0:
                         # 使用相对于 reports 的路径
                         report_dir_name = report_dir.name
                         relative_report_dir = f"reports/{report_dir_name}"
+
+                        # 存储本次的原始 allure 结果，便于后续重跑失败用例时合并
+                        stored_results_dir = report_dir / "allure-results"
+                        if stored_results_dir.exists():
+                            shutil.rmtree(stored_results_dir)
+                        shutil.copytree(allure_results_dir, stored_results_dir)
                         
                         # 注意：broken状态已在生成报告前修改为failed（见上面的代码）
                         # 所以生成的suites.json应该已经是failed状态，不需要再修改
@@ -716,23 +805,101 @@ async def root():
     return HTMLResponse(content=get_simple_html(), status_code=200)
 
 
+@app.get("/api/vehicles")
+def list_vehicles():
+    """获取车辆列表及当前选中车辆"""
+    data = _load_vehicle_store()
+    return {"vehicles": data.get("vehicles", []), "active_vehicle_id": data.get("active_vehicle_id")}
+
+
+@app.post("/api/vehicles")
+def add_vehicle(vehicle: VehicleConfig):
+    data = _load_vehicle_store()
+
+    vehicle_id = vehicle.vehicle_id or f"{vehicle.robot_id}@{vehicle.host}"
+    new_vehicle = vehicle.dict()
+    new_vehicle["vehicle_id"] = vehicle_id
+    new_vehicle["base_url"] = vehicle.base_url or f"http://{vehicle.host}:9999"
+
+    # 去重后追加
+    data["vehicles"] = [v for v in data.get("vehicles", []) if v.get("vehicle_id") != vehicle_id]
+    data["vehicles"].append(new_vehicle)
+
+    # 如果之前没有选中的车辆，则默认选中新添加的车辆
+    if not data.get("active_vehicle_id"):
+        data["active_vehicle_id"] = vehicle_id
+        _apply_vehicle_to_config(VehicleConfig(**new_vehicle))
+
+    _save_vehicle_store(data)
+    return {"success": True, "vehicle": new_vehicle, "active_vehicle_id": data.get("active_vehicle_id")}
+
+
+@app.post("/api/vehicles/select")
+def select_vehicle(req: VehicleSelectRequest):
+    data = _load_vehicle_store()
+    vehicle = next((v for v in data.get("vehicles", []) if v.get("vehicle_id") == req.vehicle_id), None)
+    if not vehicle:
+        raise HTTPException(status_code=404, detail="车辆不存在")
+
+    data["active_vehicle_id"] = req.vehicle_id
+    _save_vehicle_store(data)
+    _apply_vehicle_to_config(VehicleConfig(**vehicle))
+    return {"success": True, "vehicle": vehicle}
+
+
+@app.delete("/api/vehicles/{vehicle_id}")
+def delete_vehicle(vehicle_id: str):
+    data = _load_vehicle_store()
+    before = len(data.get("vehicles", []))
+    data["vehicles"] = [v for v in data.get("vehicles", []) if v.get("vehicle_id") != vehicle_id]
+
+    if len(data.get("vehicles", [])) == before:
+        raise HTTPException(status_code=404, detail="车辆不存在")
+
+    # 如果删除的是当前选中，自动切换到第一个车辆
+    if data.get("active_vehicle_id") == vehicle_id:
+        data["active_vehicle_id"] = data["vehicles"][0]["vehicle_id"] if data["vehicles"] else None
+        if data.get("active_vehicle_id"):
+            _apply_vehicle_to_config(VehicleConfig(**data["vehicles"][0]))
+
+    _save_vehicle_store(data)
+    return {"success": True, "active_vehicle_id": data.get("active_vehicle_id")}
+
+
 @app.get("/api/config")
 def get_current_config():
     """获取当前配置"""
     config = get_config()
-    # 从base_url中提取host（去掉http://和端口）
+    store = _load_vehicle_store()
+    active_vehicle = None
+    if store.get("active_vehicle_id"):
+        active_vehicle = next((v for v in store.get("vehicles", []) if v.get("vehicle_id") == store.get("active_vehicle_id")), None)
+
     base_url = config.robot.base_url
     host = base_url.replace("http://", "").replace("https://", "").split(":")[0] if base_url else ""
-    
+
+    # 优先返回当前选中车辆的信息
+    if active_vehicle:
+        base_url = active_vehicle.get("base_url") or f"http://{active_vehicle.get('host')}:9999"
+        host = active_vehicle.get("host", host)
+        robot_id = active_vehicle.get("robot_id", config.robot.robot_id)
+        ssh_username = active_vehicle.get("ssh_username", config.ssh.username)
+        ssh_password = active_vehicle.get("ssh_password", config.ssh.password)
+    else:
+        robot_id = config.robot.robot_id
+        ssh_username = config.ssh.username
+        ssh_password = config.ssh.password
+
     return {
         "host": host,
-        "robot_id": config.robot.robot_id,
-        "base_url": config.robot.base_url,
-        "ssh_username": config.ssh.username,
-        "ssh_password": config.ssh.password,
+        "robot_id": robot_id,
+        "base_url": base_url,
+        "ssh_username": ssh_username,
+        "ssh_password": ssh_password,
         "influxdb_enabled": config.influxdb.enable,
         "mysql_enabled": config.mysql.enable,
-        "dingtalk_enabled": config.dingtalk.enable
+        "dingtalk_enabled": config.dingtalk.enable,
+        "active_vehicle_id": store.get("active_vehicle_id")
     }
 
 
@@ -784,10 +951,26 @@ def save_config(config_data: ConfigSaveRequest):
         # 保存配置
         with open(config_file, "w", encoding="utf-8") as f:
             yaml.dump(config_dict, f, allow_unicode=True, default_flow_style=False, sort_keys=False)
-        
+
         # 重新加载配置
         reload_config(str(config_file))
-        
+
+        # 同步到车辆列表，保持一致
+        store = _load_vehicle_store()
+        vehicle_id = f"{config_data.robot_id}@{config_data.host}"
+        vehicle_entry = {
+            "vehicle_id": vehicle_id,
+            "host": config_data.host,
+            "robot_id": config_data.robot_id,
+            "ssh_username": config_data.ssh_username,
+            "ssh_password": config_data.ssh_password,
+            "base_url": base_url,
+        }
+        store["vehicles"] = [v for v in store.get("vehicles", []) if v.get("vehicle_id") != vehicle_id]
+        store["vehicles"].append(vehicle_entry)
+        store["active_vehicle_id"] = vehicle_id
+        _save_vehicle_store(store)
+
         logger.info(f"配置已保存: host={config_data.host}, robot_id={config_data.robot_id}, base_url={base_url}, ssh_host={config_data.host}, ssh_username={config_data.ssh_username or '未更新'}")
         
         return {
@@ -937,6 +1120,20 @@ def get_available_tests():
 async def start_test(config: TestConfig, background_tasks: BackgroundTasks):
     """启动测试"""
     global current_run_id, test_runs
+
+    # 如果未显式提供配置，则自动使用当前选中的车辆
+    if not config.base_url or not config.robot_id:
+        store = _load_vehicle_store()
+        active_vehicle = None
+        if store.get("active_vehicle_id"):
+            active_vehicle = next((v for v in store.get("vehicles", []) if v.get("vehicle_id") == store.get("active_vehicle_id")), None)
+        if active_vehicle:
+            config.base_url = active_vehicle.get("base_url") or f"http://{active_vehicle.get('host')}:9999"
+            config.robot_id = active_vehicle.get("robot_id")
+            config.vehicle_id = active_vehicle.get("vehicle_id")
+            config.host = active_vehicle.get("host")
+            config.ssh_username = active_vehicle.get("ssh_username")
+            config.ssh_password = active_vehicle.get("ssh_password")
     
     # 检查是否有正在运行的测试
     for run in test_runs.values():
@@ -1061,12 +1258,188 @@ def get_test_history(limit: int = 10):
             "passed_tests": run["passed_tests"],
             "failed_tests": run["failed_tests"]
         })
-    
+
     return {"history": history}
 
 
+def _collect_failed_nodeids(results_dir: Path) -> List[str]:
+    failed = []
+    for result_file in results_dir.glob("*-result.json"):
+        try:
+            with open(result_file, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            status = data.get("status")
+            full_name = data.get("fullName") or data.get("name")
+            if status in ("failed", "broken") and full_name:
+                failed.append(full_name)
+        except Exception as e:
+            logger.debug(f"Failed to parse allure result {result_file}: {e}")
+    return failed
+
+
+def _merge_allure_results(original_dir: Path, new_dir: Path, failed_nodeids: List[str]) -> Path:
+    merged_dir = original_dir.parent / "allure-results-merged"
+    if merged_dir.exists():
+        shutil.rmtree(merged_dir)
+    shutil.copytree(original_dir, merged_dir)
+
+    failed_set = set(failed_nodeids)
+    if failed_set:
+        for file in list(merged_dir.glob("*-result.json")):
+            try:
+                with open(file, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                full_name = data.get("fullName") or data.get("name")
+                if full_name in failed_set:
+                    file.unlink()
+            except Exception as e:
+                logger.debug(f"Failed to clean old failed result {file}: {e}")
+
+    for src_file in new_dir.glob("*"):
+        if src_file.is_file():
+            shutil.copy(src_file, merged_dir / src_file.name)
+
+    return merged_dir
+
+
+def rerun_failed_tests_task(report_name: str, run_id: int, vehicle: Optional[Dict[str, Any]] = None):
+    """后台线程：重跑指定报告中的失败用例并更新报告"""
+    global current_process
+
+    report_dir = reports_dir / report_name
+    stored_results = report_dir / "allure-results"
+    if not stored_results.exists():
+        test_runs[run_id] = {
+            "run_id": run_id,
+            "status": "failed",
+            "logs": ["❌ 未找到存档的 Allure 结果，无法补测失败用例"],
+        }
+        return
+
+    failed_nodeids = _collect_failed_nodeids(stored_results)
+    if not failed_nodeids:
+        test_runs[run_id] = {
+            "run_id": run_id,
+            "status": "completed",
+            "logs": ["✅ 当前报告没有失败用例，无需补测"],
+        }
+        return
+
+    env = os.environ.copy()
+    env['PYTHONIOENCODING'] = 'utf-8'
+    if vehicle:
+        if vehicle.get("base_url"):
+            env['ROBOT_BASE_URL'] = vehicle.get("base_url")
+        if vehicle.get("robot_id"):
+            env['ROBOT_ROBOT_ID'] = vehicle.get("robot_id")
+
+    rerun_results_dir = reports_dir / f"allure-rerun-{run_id}"
+    cmd = ["pytest", "-v", "--tb=short"] + failed_nodeids + ["--alluredir", str(rerun_results_dir)]
+
+    test_runs[run_id] = {
+        "run_id": run_id,
+        "status": "running",
+        "start_time": datetime.now().isoformat(),
+        "logs": [f"🔁 开始补测 {len(failed_nodeids)} 个失败用例"],
+        "total_tests": len(failed_nodeids),
+        "passed_tests": 0,
+        "failed_tests": 0,
+        "report_dir_name": report_name,
+    }
+
+    try:
+        if rerun_results_dir.exists():
+            shutil.rmtree(rerun_results_dir)
+
+        current_process = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+            universal_newlines=True,
+            encoding='utf-8',
+            errors='replace',
+            env=env,
+            cwd=str(project_root)
+        )
+
+        for line in iter(current_process.stdout.readline, ''):
+            if line:
+                line = line.strip()
+                if "PASSED" in line:
+                    test_runs[run_id]["passed_tests"] += 1
+                elif "FAILED" in line:
+                    test_runs[run_id]["failed_tests"] += 1
+                test_runs[run_id].setdefault("logs", []).append(line)
+
+        current_process.wait()
+        exit_code = current_process.returncode
+
+        merged_dir = _merge_allure_results(stored_results, rerun_results_dir, failed_nodeids)
+
+        # 重新生成原有报告
+        allure_cmd = "allure"
+        if os.name == 'nt':
+            allure_path = r"D:\allure-2.35.1\bin\allure.bat"
+            if os.path.exists(allure_path):
+                allure_cmd = allure_path
+
+        generate_result = subprocess.run(
+            [allure_cmd, "generate", str(merged_dir), "-o", str(report_dir), "--clean"],
+            capture_output=True,
+            text=True,
+            timeout=30
+        )
+
+        if generate_result.returncode == 0:
+            # 更新存档结果供后续再次补测
+            if stored_results.exists():
+                shutil.rmtree(stored_results)
+            shutil.copytree(merged_dir, stored_results)
+
+            test_runs[run_id]["status"] = "completed" if exit_code == 0 else "failed"
+            test_runs[run_id]["end_time"] = datetime.now().isoformat()
+            test_runs[run_id]["report_url"] = f"/reports/{report_name}/index.html"
+            test_runs[run_id].setdefault("logs", []).append("✅ 报告已更新，包含补测结果")
+        else:
+            test_runs[run_id]["status"] = "failed"
+            test_runs[run_id].setdefault("logs", []).append(f"⚠️ 生成报告失败: {generate_result.stderr}")
+    except Exception as e:
+        test_runs[run_id]["status"] = "failed"
+        test_runs[run_id].setdefault("logs", []).append(f"❌ 补测过程中出现错误: {e}")
+        logger.error(f"Failed to rerun failed tests: {e}")
+    finally:
+        current_process = None
+        if rerun_results_dir.exists():
+            shutil.rmtree(rerun_results_dir)
+
+
+@app.post("/api/reports/{report_name}/rerun_failed")
+def rerun_failed_report(report_name: str):
+    """仅重跑指定报告中的失败用例，并更新原报告"""
+    global current_run_id, current_process
+
+    if current_process is not None:
+        raise HTTPException(status_code=400, detail="已有测试正在运行，请稍后再试")
+
+    current_run_id += 1
+    run_id = current_run_id
+
+    store = _load_vehicle_store()
+    active_vehicle = None
+    if store.get("active_vehicle_id"):
+        active_vehicle = next((v for v in store.get("vehicles", []) if v.get("vehicle_id") == store.get("active_vehicle_id")), None)
+
+    thread = threading.Thread(target=rerun_failed_tests_task, args=(report_name, run_id, active_vehicle))
+    thread.daemon = True
+    thread.start()
+
+    return {"run_id": run_id, "status": "queued", "message": "已开始补测失败用例"}
+
+
 @app.get("/api/reports/list")
-def list_allure_reports():
+def list_allure_reports(filter_robot_id: Optional[str] = None):
     """获取所有 Allure 报告列表"""
     # 使用绝对路径，确保正确找到报告目录
     project_root = Path(__file__).parent.parent.parent
@@ -1088,7 +1461,10 @@ def list_allure_reports():
                 parts = dir_name.split("_")
                 if len(parts) >= 6:
                     # 新格式：robot_id + 5个时间部分（年_月_日_时_分）
-                    robot_id = parts[0]
+                    report_robot_id = parts[0]
+                    if filter_robot_id and report_robot_id != filter_robot_id:
+                        continue
+
                     timestamp = "_".join(parts[1:6])  # year_month_day_hour_minute
                     
                     # 获取目录修改时间
@@ -1108,7 +1484,7 @@ def list_allure_reports():
                     if not matched_run_id:
                         for run_id, run_info in test_runs.items():
                             run_config = run_info.get("config", {})
-                            if run_config.get("robot_id") == robot_id:
+                            if run_config.get("robot_id") == report_robot_id:
                                 matched_run_id = run_id
                                 break  # 找到第一个匹配的就使用
                     
@@ -1156,7 +1532,7 @@ def list_allure_reports():
                     
                     reports.append({
                         "run_id": matched_run_id or 0,
-                        "robot_id": robot_id,
+                        "robot_id": report_robot_id,
                         "timestamp": timestamp,
                         "created_time": created_time,
                         "report_dir": report_dir.name,
@@ -1570,33 +1946,63 @@ def get_simple_html():
         
         <div class="card">
             <h2>⚙️ 小车配置</h2>
+            <div style="background:#f8f9ff; border:1px dashed #d0d7ff; padding:12px; border-radius:8px; margin-bottom:15px;">
+                <h3 style="margin-bottom:10px;">🚗 车辆管理</h3>
+                <div id="vehicle-list" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:15px;"></div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:10px; margin-bottom:10px;">
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:5px;">Host IP</label>
+                        <input type="text" id="vehicle-host" placeholder="例如: 10.12.13.200"
+                               style="width:100%; padding:10px; border:2px solid #e0e0e0; border-radius:6px; font-size:14px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:5px;">车号 (Robot ID)</label>
+                        <input type="text" id="vehicle-robot-id" placeholder="例如: 0017"
+                               style="width:100%; padding:10px; border:2px solid #e0e0e0; border-radius:6px; font-size:14px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:5px;">SSH 用户名</label>
+                        <input type="text" id="vehicle-ssh-username" placeholder="例如: root"
+                               style="width:100%; padding:10px; border:2px solid #e0e0e0; border-radius:6px; font-size:14px;">
+                    </div>
+                    <div>
+                        <label style="display:block; font-weight:600; margin-bottom:5px;">SSH 密码</label>
+                        <input type="password" id="vehicle-ssh-password" placeholder="例如: linaro"
+                               style="width:100%; padding:10px; border:2px solid #e0e0e0; border-radius:6px; font-size:14px;">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="btn-add-vehicle" style="padding:10px 20px;">➕ 添加/更新车辆</button>
+                    <span id="vehicle-status" style="color:#666; font-size:14px;"></span>
+                </div>
+            </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                 <div>
                     <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">Host IP</label>
-                    <input type="text" id="config-host" placeholder="例如: 10.12.13.200" 
+                    <input type="text" id="config-host" placeholder="例如: 10.12.13.200"
                            style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
                 </div>
                 <div>
                     <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">车号 (Robot ID)</label>
-                    <input type="text" id="config-robot-id" placeholder="例如: 0017" 
+                    <input type="text" id="config-robot-id" placeholder="例如: 0017"
                            style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
                 </div>
             </div>
             <div style="margin-bottom: 15px;">
                 <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">机器人/上位机 Base URL（可选，多车隔离）</label>
-                <input type="text" id="config-base-url" placeholder="例如: http://10.12.13.200:9999" 
+                <input type="text" id="config-base-url" placeholder="例如: http://10.12.13.200:9999"
                        style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
                 <small style="color:#666;">如不填，默认使用 Host 拼接 9999</small>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                 <div>
                     <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">SSH 用户名</label>
-                    <input type="text" id="config-ssh-username" placeholder="例如: root" 
+                    <input type="text" id="config-ssh-username" placeholder="例如: root"
                            style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
                 </div>
                 <div>
                     <label style="display: block; margin-bottom: 5px; font-weight: 600; color: #333;">SSH 密码</label>
-                    <input type="password" id="config-ssh-password" placeholder="例如: linaro" 
+                    <input type="password" id="config-ssh-password" placeholder="例如: linaro"
                            style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
                 </div>
             </div>
@@ -1672,6 +2078,134 @@ def get_simple_html():
         let selectedTests = [];
         let currentRunId = 0;
         let statusInterval = null;
+        let vehicles = [];
+        let activeVehicleId = null;
+
+        function fillConfigForm(vehicle) {
+            document.getElementById('config-host').value = vehicle?.host || '';
+            document.getElementById('config-robot-id').value = vehicle?.robot_id || '';
+            document.getElementById('config-base-url').value = vehicle?.base_url || '';
+            document.getElementById('config-ssh-username').value = vehicle?.ssh_username || '';
+            document.getElementById('config-ssh-password').value = vehicle?.ssh_password || '';
+            document.getElementById('vehicle-host').value = vehicle?.host || '';
+            document.getElementById('vehicle-robot-id').value = vehicle?.robot_id || '';
+            document.getElementById('vehicle-ssh-username').value = vehicle?.ssh_username || '';
+            document.getElementById('vehicle-ssh-password').value = vehicle?.ssh_password || '';
+        }
+
+        function renderVehicles() {
+            const container = document.getElementById('vehicle-list');
+            if (!vehicles.length) {
+                container.innerHTML = '<p style="color:#666;">暂无车辆，请先添加</p>';
+                return;
+            }
+
+            container.innerHTML = vehicles.map(v => {
+                const active = v.vehicle_id === activeVehicleId;
+                return `
+                    <div style="border:1px solid ${active ? '#667eea' : '#e0e0e0'}; padding:10px; border-radius:6px; min-width:240px; background:${active ? '#f0f4ff' : '#fff'};">
+                        <div style="font-weight:600;">${v.robot_id || '未知车号'} (${v.host})</div>
+                        <div style="font-size:12px; color:#666;">SSH: ${v.ssh_username || '-'} / ${v.ssh_password ? '******' : '-'}</div>
+                        <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                            <button class="btn-small" style="background:${active ? '#27ae60' : '#667eea'};" onclick="selectVehicle('${v.vehicle_id}')">${active ? '已选中' : '切换'}</button>
+                            <button class="btn-small btn-delete" onclick="removeVehicle('${v.vehicle_id}')">删除</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadVehicles() {
+            try {
+                const res = await fetch('/api/vehicles');
+                const data = await res.json();
+                vehicles = data.vehicles || [];
+                activeVehicleId = data.active_vehicle_id || null;
+
+                const active = vehicles.find(v => v.vehicle_id === activeVehicleId);
+                if (active) {
+                    fillConfigForm(active);
+                } else {
+                    await loadConfig();
+                }
+
+                renderVehicles();
+                loadReports();
+            } catch (err) {
+                console.error('加载车辆列表失败:', err);
+            }
+        }
+
+        async function addOrUpdateVehicle() {
+            const host = document.getElementById('vehicle-host').value.trim();
+            const robotId = document.getElementById('vehicle-robot-id').value.trim();
+            const sshUsername = document.getElementById('vehicle-ssh-username').value.trim();
+            const sshPassword = document.getElementById('vehicle-ssh-password').value.trim();
+            const statusEl = document.getElementById('vehicle-status');
+
+            if (!host || !robotId) {
+                statusEl.textContent = '❌ 请填写Host和车号';
+                statusEl.style.color = '#e74c3c';
+                return;
+            }
+
+            try {
+                statusEl.textContent = '🚗 保存中...';
+                statusEl.style.color = '#667eea';
+
+                const res = await fetch('/api/vehicles', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        host,
+                        robot_id: robotId,
+                        ssh_username: sshUsername || null,
+                        ssh_password: sshPassword || null
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    statusEl.textContent = '✅ 车辆已保存';
+                    statusEl.style.color = '#27ae60';
+                    await selectVehicle(data.vehicle.vehicle_id);
+                } else {
+                    statusEl.textContent = '❌ ' + (data.detail || '保存失败');
+                    statusEl.style.color = '#e74c3c';
+                }
+            } catch (err) {
+                statusEl.textContent = '❌ 保存失败: ' + err.message;
+                statusEl.style.color = '#e74c3c';
+            }
+        }
+
+        async function selectVehicle(vehicleId) {
+            try {
+                const res = await fetch('/api/vehicles/select', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ vehicle_id: vehicleId })
+                });
+                if (res.ok) {
+                    activeVehicleId = vehicleId;
+                    await loadVehicles();
+                }
+            } catch (err) {
+                console.error('切换车辆失败:', err);
+            }
+        }
+
+        async function removeVehicle(vehicleId) {
+            if (!confirm('确认删除该车辆配置吗？')) return;
+            try {
+                const res = await fetch(`/api/vehicles/${vehicleId}`, { method: 'DELETE' });
+                if (res.ok) {
+                    await loadVehicles();
+                }
+            } catch (err) {
+                console.error('删除车辆失败:', err);
+            }
+        }
         
         // 加载可用测试
         async function loadTests() {
@@ -1845,7 +2379,11 @@ def get_simple_html():
                         enable_allure: true,
                         rerun_failed: document.getElementById('rerun-failed-checkbox').checked,
                         base_url: document.getElementById('config-base-url').value.trim() || null,
-                        robot_id: document.getElementById('config-robot-id').value.trim() || null
+                        robot_id: document.getElementById('config-robot-id').value.trim() || null,
+                        vehicle_id: activeVehicleId,
+                        host: document.getElementById('config-host').value.trim() || null,
+                        ssh_username: document.getElementById('config-ssh-username').value.trim() || null,
+                        ssh_password: document.getElementById('config-ssh-password').value.trim() || null
                     })
                 });
                 
@@ -1994,11 +2532,13 @@ def get_simple_html():
         // 加载报告列表
         async function loadReports() {
             try {
-                const res = await fetch('/api/reports/list');
+                const active = vehicles.find(v => v.vehicle_id === activeVehicleId);
+                const filterRobotId = active?.robot_id ? `?filter_robot_id=${encodeURIComponent(active.robot_id)}` : '';
+                const res = await fetch(`/api/reports/list${filterRobotId}`);
                 const data = await res.json();
                 const container = document.getElementById('reports-list');
-                
-                if (data.total === 0) {
+
+                if (!data.reports || data.reports.length === 0) {
                     container.innerHTML = '<p style="color: #666;">暂无测试报告</p>';
                     return;
                 }
@@ -2043,6 +2583,7 @@ def get_simple_html():
                             </div>
                             <div class="report-actions">
                                 <a href="${report.report_url}" target="_blank" class="btn-small">📊 查看报告</a>
+                                ${report.failed_tests > 0 ? `<button onclick="rerunFailed('${report.report_dir}')" class="btn-small">🔁 补测失败</button>` : ''}
                                 <button onclick="deleteReport('${report.report_dir}')" class="btn-small btn-delete">🗑️ 删除</button>
                             </div>
                         </div>
@@ -2079,6 +2620,24 @@ def get_simple_html():
                 alert('删除失败，请稍后重试');
             }
         }
+
+        async function rerunFailed(reportName) {
+            if (!confirm('只重跑失败用例并更新报告？')) return;
+            try {
+                const res = await fetch(`/api/reports/${reportName}/rerun_failed`, { method: 'POST' });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('已开始补测，稍后刷新报告');
+                    currentRunId = data.run_id || 0;
+                    if (statusInterval) clearInterval(statusInterval);
+                    statusInterval = setInterval(updateStatus, 2000);
+                } else {
+                    alert(data.detail || '启动补测失败');
+                }
+            } catch (err) {
+                alert('补测失败: ' + err.message);
+            }
+        }
         
         // 注意：报告列表刷新逻辑已集成到 updateStatus 中，无需单独处理
         
@@ -2097,7 +2656,9 @@ def get_simple_html():
             console.error('加载配置失败:', err);
         }
         }
-        
+
+        document.getElementById('btn-add-vehicle').onclick = addOrUpdateVehicle;
+
         // 保存配置
         document.getElementById('btn-save-config').onclick = async () => {
             const host = document.getElementById('config-host').value.trim();
@@ -2144,10 +2705,11 @@ def get_simple_html():
                 });
                 
                 const data = await res.json();
-                
+
                 if (res.ok) {
                     statusEl.textContent = '✅ 配置保存成功！Base URL: ' + data.config.base_url;
                     statusEl.style.color = '#27ae60';
+                    await loadVehicles();
                     setTimeout(() => {
                         statusEl.textContent = '';
                     }, 5000);
@@ -2166,12 +2728,11 @@ def get_simple_html():
                 }, 3000);
             }
         };
-        
+
         // 初始化
-        loadConfig();
+        loadVehicles();
         loadTests();
-        loadReports();
-        
+
         // 定时刷新报告列表（每 5 秒），确保及时显示新生成的报告
         setInterval(loadReports, 5000);
     </script>
